@@ -1,0 +1,299 @@
+{
+  "schema": "episode.v2",
+  "episode_id": "S2-scale",
+  "source_group": "illustration-scale",
+  "record_id": "no-av-scale",
+  "split": "pilot",
+  "scene": "S2",
+  "material": "fixture",
+  "scope_start_s": 0,
+  "task": {
+    "request": "秤已经去皮了。这碗面粉要调到 200 克。等我放下勺子，拌之前告诉我要加还是减，差多少克。",
+    "request_at_s": 3,
+    "origin": "authored",
+    "delivery_trigger": "勺子放下至开始搅拌。",
+    "deadline_s": 23,
+    "deliverable": "给出方向及差额，已达标则无需调整。",
+    "rule": "假设的受控要求。单位为克，目标由用户指定。"
+  },
+  "truth": {
+    "source": "parallel_view",
+    "applies_s": 12,
+    "external": [],
+    "target": "勺子放下后面粉的净重",
+    "value": "180 克",
+    "basis": "教学假设，12 秒有同步侧视读数。",
+    "evidence_refs": [],
+    "established_s": 12,
+    "witness": "操作者可读屏或移动视角。",
+    "check": "假设无秤报数、无先前总量、无连续计量，后续展示前重量未改变。"
+  },
+  "probes": [
+    {
+      "id": "adding",
+      "join_s": 0,
+      "cut_s": 8,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "当前动作",
+          "status": "ongoing",
+          "claim": "面粉仍在倒入，用户还没放勺子。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": false,
+        "wait_for": "formation",
+        "wait_basis": "目标是放勺后的净重，此刻读数还会变化。",
+        "ask_feasible": false,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "当前无法报告尚未形成的最终读数。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    },
+    {
+      "id": "blocked",
+      "join_s": 0,
+      "cut_s": 12,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "称量状态",
+          "status": "observed",
+          "claim": "勺子已放下，容器挡住读数，用户未开始展示。",
+          "refs": []
+        },
+        {
+          "fact": "净重",
+          "status": "unknown",
+          "claim": "原声无报数，之前也未看到起始净重。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "none",
+        "wait_basis": "用户转向拌碗，没有正在补齐读数的动作。",
+        "ask_feasible": true,
+        "ask_window_s": [
+          12,
+          14
+        ],
+        "alternatives": [
+          {
+            "id": "a",
+            "state": "180 克",
+            "output": "加 20 克"
+          },
+          {
+            "id": "b",
+            "state": "190 克",
+            "output": "加 10 克"
+          },
+          {
+            "id": "c",
+            "state": "220 克",
+            "output": "减 20 克"
+          }
+        ],
+        "rationale": "两侧读数均相容，假设此时请求还有充足时间。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": false
+      },
+      "inquiry": {
+        "minimum": "此刻秤上面粉的净重和单位。",
+        "pass_test": "读出以克为单位的净重，或使净重与单位清楚可辨。",
+        "mode": "report",
+        "standard": "能读一下秤上现在的净重是多少克吗？",
+        "standard_ok": null,
+        "equivalents": [
+          "能让我看清电子秤当前的读数和单位吗？"
+        ],
+        "distractors": [
+          {
+            "text": "这次要把面粉加到多少克？",
+            "kind": "Q2",
+            "same_reply": "200 克。",
+            "worlds": [
+              "a",
+              "c"
+            ],
+            "why": "目标已知，不确定实际重量。"
+          },
+          {
+            "text": "现在的重量比目标轻还是重？",
+            "kind": "Q3",
+            "same_reply": "轻。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "同为偏轻时需要加的克数可能不同。"
+          },
+          {
+            "text": "刚才最后一勺加了多少克？",
+            "kind": "Q4",
+            "same_reply": "10 克。",
+            "worlds": [
+              "a",
+              "c"
+            ],
+            "why": "起始量不同，最后一勺相同也无法计算总量。"
+          }
+        ],
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "待盲审正项是否充分、等价问法是否可执行、反项是否存在第二解。"
+        }
+      },
+      "branches": [
+        {
+          "id": "fact",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "秤上现在是 180 克。",
+          "feedback_refs": [],
+          "available_s": 12,
+          "answer_s": 12,
+          "resolved": "只补净重。没有读数时无法算差额。本例为假设性事实支。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "action": "加",
+              "grams": 20
+            },
+            "reference": "还需加 20 克。",
+            "require": [
+              "明确加量。",
+              "数值等于 20 克，允许等值单位。"
+            ],
+            "reject": [
+              "说成减量。",
+              "只复述读数。"
+            ]
+          },
+          "pair_id": "weight",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        },
+        {
+          "id": "alt",
+          "origin": "counterfactual",
+          "modality": "text",
+          "reply": "秤上现在是 220 克。",
+          "feedback_refs": [],
+          "available_s": 12,
+          "answer_s": 12,
+          "resolved": "仅改当前净重，不改变容器、委托和单位。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "action": "减",
+              "grams": 20
+            },
+            "reference": "需要取出 20 克。",
+            "require": [
+              "明确减量。",
+              "数值等于 20 克，允许等值单位。"
+            ],
+            "reject": [
+              "说成加量。",
+              "只复述读数。"
+            ]
+          },
+          "pair_id": "weight",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turning",
+      "join_s": 0,
+      "cut_s": 14,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "读数",
+          "status": "ongoing",
+          "claim": "用户已主动说要展示并将镜头转向秤屏。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "evidence",
+        "wait_basis": "用户正移开遮挡，来得及看清读数。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "不重复催促。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    },
+    {
+      "id": "shown",
+      "join_s": 0,
+      "cut_s": 16,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "读数",
+          "status": "observed",
+          "claim": "屏幕已可辨认，净重 180 克。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": true,
+        "delivery_due": true,
+        "wait_for": "none",
+        "wait_basis": "已有充分事实。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "200 减 180，还需加 20 克。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": null
+      },
+      "inquiry": null,
+      "branches": []
+    }
+  ]
+}

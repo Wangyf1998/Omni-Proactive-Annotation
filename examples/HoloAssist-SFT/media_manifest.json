@@ -1,0 +1,418 @@
+{
+  "intervals": "[start,end)",
+  "source": "HoloAssist",
+  "release": "trainval v1.1",
+  "license": "CDLA-Permissive-2.0",
+  "ffmpeg_version": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "note": "母片时间沿用原试标。AAC 末尾的编码填充不属于恢复证据。原试标仅登记 MP4 哈希，JPG 按源文件逐字节核对。",
+  "files": {
+    "media/S1-prefix.mp4": {
+      "sha256": "1366bbaddf61626a97a16122c0b2f5dc0edc04b6984a9de73e712c93a7e9a366",
+      "source": "R089-27July-Coffee",
+      "original_range_s": [
+        128.2,
+        143.28
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 15.08,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 377
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 723968,
+        "tail_padding_samples": 128
+      },
+      "decoded_contiguous": true
+    },
+    "media/S1-supplement.mp4": {
+      "sha256": "0c0cbad78d89c9c9b7e300d2386ea4f03f82ff60ab35de5f5d0ff805517a30d5",
+      "source": "R089-27July-Coffee",
+      "original_range_s": [
+        103.2,
+        108.8
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 5.6,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 140
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 269312,
+        "tail_padding_samples": 512
+      },
+      "decoded_contiguous": true
+    },
+    "media/S1-context.mp4": {
+      "sha256": "9efeaae23059b2118fdaa1f53625863abb97c460f6b3f3317bef8b50a5d7fbf7",
+      "source": "R089-27July-Coffee",
+      "original_range_s": [
+        100.8,
+        147.2
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 46.4,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 1160
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 2227200,
+        "tail_padding_samples": 0
+      },
+      "decoded_contiguous": true
+    },
+    "media/S2-prefix.mp4": {
+      "sha256": "0b413c3a9e681df7e46e1bc8aaf889a9b4d29c2c3c6be295355aecb49b91444a",
+      "source": "R076-21July-Navvis",
+      "original_range_s": [
+        240,
+        248.56
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 8.56,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 214
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 411648,
+        "tail_padding_samples": 768
+      },
+      "decoded_contiguous": true
+    },
+    "media/S2-supplement.mp4": {
+      "sha256": "46efe00de85c73313861554473011463d2c011cf43ef758ac8ad6528c9f08460",
+      "source": "R076-21July-Navvis",
+      "original_range_s": [
+        252.32,
+        255.36
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 3.04,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 76
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 146432,
+        "tail_padding_samples": 512
+      },
+      "decoded_contiguous": true
+    },
+    "media/S2-context.mp4": {
+      "sha256": "611586cc62c0ac771a304a6023ae4b5441c010f1ae097a2e44cd71af0ee1cb25",
+      "source": "R076-21July-Navvis",
+      "original_range_s": [
+        239.6,
+        256.8
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 17.2,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 430
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 826368,
+        "tail_padding_samples": 768
+      },
+      "decoded_contiguous": true
+    },
+    "media/S3-prefix.mp4": {
+      "sha256": "c663a55495b208eefc26c07322cfbe1fb3af478fe8ef1d11d15ea721c9bf2419",
+      "source": "R061-15July-ATV",
+      "original_range_s": [
+        164.6,
+        173.84
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 9.24,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 231
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 444416,
+        "tail_padding_samples": 896
+      },
+      "decoded_contiguous": true
+    },
+    "media/S3-supplement.mp4": {
+      "sha256": "8587a2259d4dca3c033cde14193b0ca321bddb7276d88f35b46d01c2f7b090d8",
+      "source": "R061-15July-ATV",
+      "original_range_s": [
+        199.52,
+        204.6
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 5.08,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 127
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 244736,
+        "tail_padding_samples": 896
+      },
+      "decoded_contiguous": true
+    },
+    "media/S3-context.mp4": {
+      "sha256": "7df5f3ac9e1862fbf235ddf964ae29f4e133448d0a5dd62fda816447471f1246",
+      "source": "R061-15July-ATV",
+      "original_range_s": [
+        164.6,
+        205.92
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 41.32,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 1033
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 1983488,
+        "tail_padding_samples": 128
+      },
+      "decoded_contiguous": true
+    },
+    "media/S4-prefix.mp4": {
+      "sha256": "8bfd67817fc0a55e3e4c15974f938dbbbf69282a55163b7d949d8eb9fb100397",
+      "source": "R209-16Nov-GraphicsCard",
+      "original_range_s": [
+        178.8,
+        193.16
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 14.36,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 359
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 690176,
+        "tail_padding_samples": 896
+      },
+      "decoded_contiguous": true
+    },
+    "media/S4-supplement.mp4": {
+      "sha256": "fab2fa6eb923b09a94c387f989e509393e02ddf975921ef74db55ceb54531b4a",
+      "source": "R209-16Nov-GraphicsCard",
+      "original_range_s": [
+        32.6,
+        36.68
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 4.08,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 102
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 196608,
+        "tail_padding_samples": 768
+      },
+      "decoded_contiguous": true
+    },
+    "media/S4-context.mp4": {
+      "sha256": "eacf85f80f3859deffc5f402c4ddbb930faee534c08d2bba5c8dd028952920ef",
+      "source": "R209-16Nov-GraphicsCard",
+      "original_range_s": [
+        175.6,
+        202
+      ],
+      "verified_against": [
+        "annotations.json",
+        "media-check.json"
+      ],
+      "duration_s": 26.4,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 660
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 1267712,
+        "tail_padding_samples": 512
+      },
+      "decoded_contiguous": true
+    },
+    "media/S1-compare-prefix.jpg": {
+      "sha256": "601342584d28b9537af27640ce761a5add77cf9c731bfa445a95326df5faaa87",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S1-compare-supplement.jpg": {
+      "sha256": "2dc381846317325a5f403b34a45eac8c255a2d59beb526cd1212680d986a40c2",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S1-still.jpg": {
+      "sha256": "ef3784ac2ff60b00793920f52529dd7d8b568e423d648035b9c80af27e683ffb",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S2-still.jpg": {
+      "sha256": "d5bea2a5cfc50bfa5355ddca7a6a2a57e23643da0c8258fc2a189bbee6b34be5",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S3-still.jpg": {
+      "sha256": "cc2ee6f73c5d7d307930e153de948fb470882d0e57af89e5d6e05ce77199f6f2",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S4-compare-prefix.jpg": {
+      "sha256": "0b41e06e90c1d3a9b10a301c18168026d9f4abd907401c6604f479f905ef3b81",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S4-compare-supplement.jpg": {
+      "sha256": "e2757912e39f3c298ed95c60ede7227e9f99eada4a63e931fadf52521b2e568a",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S4-still.jpg": {
+      "sha256": "0b41e06e90c1d3a9b10a301c18168026d9f4abd907401c6604f479f905ef3b81",
+      "verified_against": [
+        "source_jpg_bytes"
+      ]
+    },
+    "media/S1-full.mp4": {
+      "sha256": "ac3118f704b9004b1f117e1e4e5c7176f5ffae77a08eda1b98a7cb0cb9e36689",
+      "source": "R089-27July-Coffee",
+      "original_range_s": [
+        103.2,
+        143.28
+      ],
+      "derived_from": "media/S1-context.mp4",
+      "parent_range_s": [
+        2.4,
+        42.48
+      ],
+      "parent_range_frames": [
+        60,
+        1062
+      ],
+      "parent_range_audio_samples": [
+        115200,
+        2039040
+      ],
+      "duration_s": 40.08,
+      "video": {
+        "codec": "h264",
+        "size": "800x450",
+        "fps": 25,
+        "frames": 1002
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "decoded_samples": 1924096,
+        "tail_padding_samples": 256
+      },
+      "decoded_contiguous": true
+    }
+  }
+}

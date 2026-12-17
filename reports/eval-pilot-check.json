@@ -1,0 +1,20 @@
+{
+  "split": "pilot",
+  "questions": 19,
+  "unique_clips": 7,
+  "fingerprint": "cf5892cb2e8a6a65868bd34a67e3f0db093c61171497cc353166c578bc5d4e9d",
+  "status": "demo",
+  "episodes": 5,
+  "P_labels": {
+    "WAIT": 2,
+    "ASK": 4,
+    "RESPOND": 1
+  },
+  "tasks": {
+    "P": 7,
+    "I": 4,
+    "U": 8
+  },
+  "pairs": 4,
+  "requests": 0
+}

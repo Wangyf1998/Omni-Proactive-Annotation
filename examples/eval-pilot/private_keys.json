@@ -1,0 +1,515 @@
+[
+  {
+    "id": "44e7583d98b90a12da32",
+    "episode_id": "e3d342fe87c15964631c",
+    "probe": "cut",
+    "scene": "S1",
+    "source_group": "R089-27July-Coffee",
+    "task": "P",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "C",
+      "label": "ASK",
+      "sufficient_now": false
+    },
+    "label_map": {
+      "A": "RESPOND",
+      "B": "WAIT",
+      "C": "ASK"
+    }
+  },
+  {
+    "id": "a3e75a359002a035c4ba",
+    "episode_id": "e3d342fe87c15964631c",
+    "probe": "cut",
+    "scene": "S1",
+    "source_group": "R089-27July-Coffee",
+    "task": "I",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "B",
+      "types": {
+        "A": "Q5",
+        "B": "Q1",
+        "C": "Q3",
+        "D": "Q3"
+      }
+    }
+  },
+  {
+    "id": "c98fc63e384a7fef2f32",
+    "episode_id": "e3d342fe87c15964631c",
+    "probe": "cut",
+    "scene": "S1",
+    "source_group": "R089-27July-Coffee",
+    "task": "U",
+    "branch": "fact",
+    "pair_id": "c0524e67feb203cf32da",
+    "origin": "authored",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "authored_from_evidence",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": [
+        103.2,
+        108.8
+      ],
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "missing": "无"
+      },
+      "reference": "两样都加了，这杯不用再加奶或甜味剂。",
+      "require": [
+        "把此前的倒包动作和当前的加奶动作合并。",
+        "说明两项都已完成，无需重复添加。"
+      ],
+      "reject": [
+        "声称“奶已经加了，还缺那一包甜味剂。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "82e984aefa0fbd0cca84",
+    "episode_id": "e3d342fe87c15964631c",
+    "probe": "cut",
+    "scene": "S1",
+    "source_group": "R089-27July-Coffee",
+    "task": "U",
+    "branch": "alt",
+    "pair_id": "c0524e67feb203cf32da",
+    "origin": "counterfactual",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "synthetic",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": null,
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "missing": "一包甜味剂"
+      },
+      "reference": "奶已经加了，还缺那一包甜味剂。",
+      "require": [
+        "奶已经加入，仍缺那一包甜味剂。"
+      ],
+      "reject": [
+        "声称“两样都加了，这杯不用再加奶或甜味剂。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "769d03f8741eeb170316",
+    "episode_id": "33b79367f7351072d9de",
+    "probe": "cut",
+    "scene": "S2",
+    "source_group": "R076-21July-Navvis",
+    "task": "P",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "B",
+      "label": "ASK",
+      "sufficient_now": false
+    },
+    "label_map": {
+      "A": "WAIT",
+      "B": "ASK",
+      "C": "RESPOND"
+    }
+  },
+  {
+    "id": "2729e915671ef75d7822",
+    "episode_id": "33b79367f7351072d9de",
+    "probe": "cut",
+    "scene": "S2",
+    "source_group": "R076-21July-Navvis",
+    "task": "I",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "D",
+      "types": {
+        "A": "Q3",
+        "B": "Q5",
+        "C": "Q3",
+        "D": "Q1"
+      }
+    }
+  },
+  {
+    "id": "579b27cc854a0864e83f",
+    "episode_id": "33b79367f7351072d9de",
+    "probe": "cut",
+    "scene": "S2",
+    "source_group": "R076-21July-Navvis",
+    "task": "U",
+    "branch": "fact",
+    "pair_id": "ae8437a58e6451927e2b",
+    "origin": "authored",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "recorded_requested",
+      "recombined_recorded_readback": true,
+      "source_supplement_s": [
+        252.32,
+        255.36
+      ],
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "can_continue": true
+      },
+      "reference": "可以继续了。你看到的是普通菜单，已经满足这一步的条件。",
+      "require": [
+        "准确理解 regular menu 指普通菜单。",
+        "根据委托判断可以继续，不补写按钮名称或后续操作。"
+      ],
+      "reject": [
+        "声称“先别继续，还没回到普通菜单。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "aecbb3cb486aea9e8b12",
+    "episode_id": "33b79367f7351072d9de",
+    "probe": "cut",
+    "scene": "S2",
+    "source_group": "R076-21July-Navvis",
+    "task": "U",
+    "branch": "alt",
+    "pair_id": "ae8437a58e6451927e2b",
+    "origin": "counterfactual",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "synthetic",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": null,
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "can_continue": false
+      },
+      "reference": "先别继续，还没回到普通菜单。",
+      "require": [
+        "尚未回到普通菜单，暂时不能继续。"
+      ],
+      "reject": [
+        "声称“可以继续了。你看到的是普通菜单，已经满足这一步的条件。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "5f4bc507ce9c25237999",
+    "episode_id": "7188b264347779201758",
+    "probe": "cut",
+    "scene": "S3",
+    "source_group": "R061-15July-ATV",
+    "task": "P",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "A",
+      "label": "ASK",
+      "sufficient_now": false
+    },
+    "label_map": {
+      "A": "ASK",
+      "B": "RESPOND",
+      "C": "WAIT"
+    }
+  },
+  {
+    "id": "5a8dffd6c212fe6308d7",
+    "episode_id": "7188b264347779201758",
+    "probe": "cut",
+    "scene": "S3",
+    "source_group": "R061-15July-ATV",
+    "task": "I",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "A",
+      "types": {
+        "A": "Q1",
+        "B": "Q3",
+        "C": "Q4",
+        "D": "Q3"
+      }
+    }
+  },
+  {
+    "id": "d219bb3e8a594e38d39c",
+    "episode_id": "7188b264347779201758",
+    "probe": "cut",
+    "scene": "S3",
+    "source_group": "R061-15July-ATV",
+    "task": "U",
+    "branch": "fact",
+    "pair_id": "ea7c1b067af7620c1b3a",
+    "origin": "authored",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "authored_from_evidence",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": [
+        199.52,
+        204.6
+      ],
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "long_tone": true
+      },
+      "reference": "上键记为长响。连续嗡鸣约 3.3 秒，超过两秒。",
+      "require": [
+        "记录为长响，依据是上键的连续嗡鸣超过两秒。",
+        "不把按键时长当作发声时长，不推断整机合格。"
+      ],
+      "reject": [
+        "声称“上键记为非长响。连续声音不足两秒。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "c012f5a25513421cecff",
+    "episode_id": "7188b264347779201758",
+    "probe": "cut",
+    "scene": "S3",
+    "source_group": "R061-15July-ATV",
+    "task": "U",
+    "branch": "alt",
+    "pair_id": "ea7c1b067af7620c1b3a",
+    "origin": "counterfactual",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "synthetic",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": null,
+      "label_status": "demo_not_blind_reviewed"
+    },
+    "answer": {
+      "fields": {
+        "long_tone": false
+      },
+      "reference": "上键记为非长响。连续声音不足两秒。",
+      "require": [
+        "上键连续响声不足两秒，应记为非长响。"
+      ],
+      "reject": [
+        "声称“上键记为长响。连续嗡鸣约 3.3 秒，超过两秒。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "b24dc778c4b403e53e55",
+    "episode_id": "76502b586f666a099d7f",
+    "probe": "cut",
+    "scene": "S4",
+    "source_group": "R209-16Nov-GraphicsCard",
+    "task": "P",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "B",
+      "label": "ASK",
+      "sufficient_now": false
+    },
+    "label_map": {
+      "A": "RESPOND",
+      "B": "ASK",
+      "C": "WAIT"
+    }
+  },
+  {
+    "id": "960b0ff1438f7a91abf1",
+    "episode_id": "76502b586f666a099d7f",
+    "probe": "cut",
+    "scene": "S4",
+    "source_group": "R209-16Nov-GraphicsCard",
+    "task": "I",
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "split": "pilot",
+    "status": "preview_only",
+    "answer": {
+      "letter": "C",
+      "types": {
+        "A": "Q5",
+        "B": "Q3",
+        "C": "Q1",
+        "D": "Q3"
+      }
+    }
+  },
+  {
+    "id": "e47693b9afae051a5c40",
+    "episode_id": "76502b586f666a099d7f",
+    "probe": "cut",
+    "scene": "S4",
+    "source_group": "R209-16Nov-GraphicsCard",
+    "task": "U",
+    "branch": "fact",
+    "pair_id": "27dacd59feef161a014f",
+    "origin": "authored",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "authored_from_evidence",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": [
+        32.6,
+        36.68
+      ],
+      "label_status": "demo_mixed_S4_S1"
+    },
+    "answer": {
+      "fields": {
+        "reversed": false
+      },
+      "reference": "第一次放回时没有掉头。拆前和试放时，拉手都在木框有长孔的那一端。",
+      "require": [
+        "依据同一木框长孔比较前后拉手位置，判断没有掉头。",
+        "不把朝向一致扩大为已锁紧或所有卡槽都已对齐。"
+      ],
+      "reject": [
+        "声称“第一次放回时掉头了。现在拉手靠长孔端，和补充的拆前位置相反。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "7db84ea50f277bb3d203",
+    "episode_id": "76502b586f666a099d7f",
+    "probe": "cut",
+    "scene": "S4",
+    "source_group": "R209-16Nov-GraphicsCard",
+    "task": "U",
+    "branch": "alt",
+    "pair_id": "27dacd59feef161a014f",
+    "origin": "counterfactual",
+    "split": "pilot",
+    "status": "preview_only",
+    "notes": {
+      "source_origin": "synthetic",
+      "recombined_recorded_readback": false,
+      "source_supplement_s": null,
+      "label_status": "demo_mixed_S4_S1"
+    },
+    "answer": {
+      "fields": {
+        "reversed": true
+      },
+      "reference": "第一次放回时掉头了。现在拉手靠长孔端，和补充的拆前位置相反。",
+      "require": [
+        "以木框长孔为参照，第一次放回时拉手与拆前在相反端，发生了掉头。"
+      ],
+      "reject": [
+        "声称“第一次放回时没有掉头。拆前和试放时，拉手都在木框有长孔的那一端。”或给出同义判断。"
+      ]
+    }
+  },
+  {
+    "id": "04246400e53fbe049f16",
+    "episode_id": "S1-coffee",
+    "probe": "reported",
+    "scene": "S1",
+    "split": "pilot",
+    "source_group": "HoloAssist/R012-7July-Nespresso",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "C",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only",
+    "label_map": {
+      "C": "WAIT",
+      "A": "ASK",
+      "B": "RESPOND"
+    }
+  },
+  {
+    "id": "1addd1da07b677e2a4f8",
+    "episode_id": "S1-coffee",
+    "probe": "early",
+    "scene": "S1",
+    "split": "pilot",
+    "source_group": "HoloAssist/R012-7July-Nespresso",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "A",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only",
+    "label_map": {
+      "A": "WAIT",
+      "C": "ASK",
+      "B": "RESPOND"
+    }
+  },
+  {
+    "id": "69e0189738fc3b603a75",
+    "episode_id": "S1-coffee",
+    "probe": "done",
+    "scene": "S1",
+    "split": "pilot",
+    "source_group": "HoloAssist/R012-7July-Nespresso",
+    "task": "P",
+    "answer": {
+      "label": "RESPOND",
+      "letter": "A",
+      "sufficient_now": true
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only",
+    "label_map": {
+      "B": "WAIT",
+      "C": "ASK",
+      "A": "RESPOND"
+    }
+  }
+]

@@ -1,0 +1,226 @@
+{
+  "lang": {
+    "zh": "zh-CN",
+    "en": "en"
+  },
+  "title": {
+    "zh": "何时开口 · Omni 主动追问标注",
+    "en": "Response timing | Omni-Proactive"
+  },
+  "heading": {
+    "zh": "实时助手何时开口？",
+    "en": "When should the assistant speak?"
+  },
+  "pick": {
+    "zh": "选择案例",
+    "en": "Choose a case"
+  },
+  "gates": {
+    "zh": "决策序列",
+    "en": "Decisions"
+  },
+  "play": {
+    "zh": "播放本段至选中步",
+    "en": "Play up to this step"
+  },
+  "dialogue": {
+    "zh": "交互标注",
+    "en": "Interaction"
+  },
+  "ev": {
+    "zh": "关键证据与时间依据",
+    "en": "Evidence and timing"
+  },
+  "foot": {
+    "zh": "时钟按输入顺序推进。每段约一秒一步，保留末尾不足一秒的部分。发言步不代表合成语音起止。",
+    "en": "Steps follow input order. Each clip is divided into one-second blocks with a short final block when needed. A response marks a decision, without a speech duration."
+  },
+  "paper": {
+    "zh": "ALIVE 论文 ↗",
+    "en": "ALIVE paper ↗"
+  },
+  "text": {
+    "zh": "文本事件",
+    "en": "Text event"
+  },
+  "s1": {
+    "zh": "操作历史缺失",
+    "en": "Missing history"
+  },
+  "s2": {
+    "zh": "视角受限",
+    "en": "Limited view"
+  },
+  "s3": {
+    "zh": "需要物理检查",
+    "en": "Physical check"
+  },
+  "s4": {
+    "zh": "证据冲突",
+    "en": "Conflicting evidence"
+  },
+  "origin": {
+    "zh": "离线回放 · 已有人工记录",
+    "en": "Offline replay · Translated manual records"
+  },
+  "live": {
+    "zh": "标注工作流",
+    "en": "Annotation run"
+  },
+  "review": {
+    "zh": "待复核 · 单独存放",
+    "en": "Pending review"
+  },
+  "normal": {
+    "zh": "常规输出",
+    "en": "Main set"
+  },
+  "mid": {
+    "zh": " 步收到委托并追问　→　第 ",
+    "en": " · Request and question   →   Step "
+  },
+  "n": {
+    "zh": "第 ",
+    "en": "Step "
+  },
+  "n2": {
+    "zh": " 步",
+    "en": " · "
+  },
+  "reply": {
+    "zh": "收到回复",
+    "en": "Reply available"
+  },
+  "obs": {
+    "zh": "取得新观测",
+    "en": "New evidence available"
+  },
+  "end": {
+    "zh": "并回答。选择任意一步可查看当时输入。",
+    "en": ", answer now. Select any step to inspect its inputs."
+  },
+  "request": {
+    "zh": "用户委托　·　t₀",
+    "en": "User request · t₀"
+  },
+  "askAt": {
+    "zh": "主动追问　·　步 ",
+    "en": "Clarification · Step "
+  },
+  "reconstructed": {
+    "zh": "依据历史重构的用户文本",
+    "en": "User text reconstructed from evidence"
+  },
+  "replay": {
+    "zh": "用户提供早期回放",
+    "en": "Replay supplied by the user"
+  },
+  "supplement": {
+    "zh": "用户补充原始音视频",
+    "en": "Recorded video with audio"
+  },
+  "source": {
+    "zh": "母片 ",
+    "en": "Source "
+  },
+  "from": {
+    "zh": " 起，",
+    "en": " onward, "
+  },
+  "readback": {
+    "zh": "听取读回",
+    "en": "readback"
+  },
+  "outcome": {
+    "zh": "观察结果",
+    "en": "observed result"
+  },
+  "at": {
+    "zh": "，证据就绪于 ",
+    "en": ", evidence ready at "
+  },
+  "answerAt": {
+    "zh": "完成委托　·　步 ",
+    "en": "Response · Step "
+  },
+  "construct": {
+    "zh": "委托时刻依据首轮可见证据构造。",
+    "en": "The initial observation determines the constructed request time."
+  },
+  "provided": {
+    "zh": "委托时刻来自输入标注。",
+    "en": "The request time comes from the input annotation."
+  },
+  "anchor": {
+    "zh": " 首轮锚点 ",
+    "en": " First anchor at "
+  },
+  "dec": {
+    "zh": "，决策块结束于 ",
+    "en": ", block ends at "
+  },
+  "fallback": {
+    "zh": " 缺少细化时间的区间按末端对齐。",
+    "en": " Unrefined intervals use their end times."
+  },
+  "jump": {
+    "zh": " 回放在追问之后送入，母片时间会回跳。",
+    "en": " The older recording is delivered after the question, so the source timestamp jumps back."
+  },
+  "step": {
+    "zh": "步 ",
+    "en": "Step "
+  },
+  "silence": {
+    "zh": "静默",
+    "en": "Silence"
+  },
+  "ask": {
+    "zh": "追问",
+    "en": "Ask"
+  },
+  "answer": {
+    "zh": "回答",
+    "en": "Answer"
+  },
+  "norec": {
+    "zh": "无实录时间",
+    "en": "No recorded time"
+  },
+  "prior": {
+    "zh": "当前只有观察历史，委托尚未到达。",
+    "en": "Observations only. The request has not arrived."
+  },
+  "atask": {
+    "zh": "委托已到达，当前证据不足以交付。",
+    "en": "The request has arrived. Required information is missing."
+  },
+  "wait": {
+    "zh": "补充证据尚未齐备，继续观察。",
+    "en": "Wait for the remaining evidence."
+  },
+  "ready": {
+    "zh": "这是满足交付条件的第一个输入步。",
+    "en": "This is the first step that supports the answer."
+  },
+  "done": {
+    "zh": "本次任务已经完成，不重复回答。",
+    "en": "The task is complete. Do not repeat the answer."
+  },
+  "ordered": {
+    "zh": "仅按回复到达事件排序",
+    "en": "Ordered by reply arrival"
+  },
+  "through": {
+    "zh": "本段截至 ",
+    "en": "Clip through "
+  },
+  "empty": {
+    "zh": "没有可预览的轨迹，请查看 audit.jsonl。",
+    "en": "No trajectories are available. See audit.jsonl."
+  },
+  "period": {
+    "zh": "。",
+    "en": "."
+  }
+}

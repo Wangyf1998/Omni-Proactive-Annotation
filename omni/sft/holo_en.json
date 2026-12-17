@@ -1,0 +1,107 @@
+{
+  "R089-27July-Coffee": {
+    "focus": "Track whether the packet contents enter the cup, whether it is the same cup after it is moved, and whether the later liquid is poured in. Listen for any spoken recap. Distinguish opening the packet from pouring.",
+    "task_constraint": "S1. The coffee needs milk and one packet of sweetener. Check what is missing before stirring. Use the original annotation to name the packet. The assistant joins when the refrigerator is opened. Only a verbal recollection can restore the missing information. Reconstruct it from evidence because there is no recorded reply.",
+    "observations": {
+      "H1": "A hand opens a pink packet above a cup.",
+      "H2": "Grains fall from the packet into the cup.",
+      "H3": "The continuous shot follows the same cup as it is picked up, moved and set down.",
+      "V1": "The refrigerator is opened and a carton of milk is removed.",
+      "V2": "A pale liquid is poured into the cup and the coffee becomes lighter.",
+      "V3": "The door and packaging are audible. No one describes what was added earlier."
+    },
+    "limits": [
+      "The source label and the task identify the packet. The video cannot establish its composition or weight.",
+      "The dialogue was not recorded. The earlier footage only grounds a reconstructed reply."
+    ],
+    "goal": "This coffee needs milk and one packet of sweetener. Before I stir it, is anything missing?",
+    "slot": "Whether the packet was emptied into this cup",
+    "ask": "Did you already pour the packet of sweetener into this cup?",
+    "payload": "Yes, I poured it into this cup before I got the milk.",
+    "possibilities": [
+      "The packet was emptied into this cup -> both ingredients are in.",
+      "The packet was only opened -> the sweetener is missing."
+    ],
+    "final_answer": "The milk and sweetener are both in. You don't need to add anything else.",
+    "direct_answer": "You added the packet of sweetener and the milk to this cup. Nothing is missing.",
+    "teacher_sha256": "c4516c57930cf8a1dcd54457926d5be68c1a91f59499d1b0af22c410deef2560"
+  },
+  "R076-21July-Navvis": {
+    "focus": "Distinguish click instructions, acknowledgments, requests to read the screen and actual readbacks. Record the operator's words and time span. Check whether the current page can be read from the camera view.",
+    "task_constraint": "S2. The operator can continue only after returning to the regular menu. Keep earlier click instructions. Replace the instructor's last request for a readback with a natural English question. Deliver only the recorded readback after the question, without replaying the instructor's request.",
+    "observations": {
+      "V1": "The camera points toward a drink station. The operator's display is out of view.",
+      "V2": "The instructor twice asks the operator to click the hand icon. The operator asks a question in between. Neither names the current page.",
+      "O1": "The operator says \"Okay.\" without reporting the result.",
+      "O2": "The instructor asks \"What you see on the screen?\"",
+      "H1": "The operator replies \"Just a regular menu.\""
+    },
+    "limits": [
+      "The screen never becomes legible. The evidence establishes what the operator reports.",
+      "The task specifies the condition for continuing. No further device or software state is inferred."
+    ],
+    "goal": "I can only move on once I'm back at the regular menu. Can I continue?",
+    "slot": "The page the operator currently sees",
+    "ask": "What page do you see on the screen now?",
+    "possibilities": [
+      "The regular menu is reported -> proceed.",
+      "A different page is reported -> the condition is not met."
+    ],
+    "final_answer": "Yes. You said you're at the regular menu, so you can continue.",
+    "direct_answer": "You reported the regular menu. You can move on.",
+    "teacher_sha256": "5ddb8f9efec54d8e41f6a0099203ceb0b2d9536b78a55a25c87320edae949bd7"
+  },
+  "R061-15July-ATV": {
+    "focus": "Distinguish the lever, the down button and the up button. Locate the finger and button together. Identify the beginning and end of the sustained hum, excluding adjacent clicks. Do not use the duration of a press as the sound duration.",
+    "task_constraint": "S3. Record the sound response of the up button on the orange remote. A continuous sound lasting at least two seconds counts as a long tone. Request a recording of the test with synchronized audio. The assistant must classify the sound itself.",
+    "observations": {
+      "V1": "The hand operates a lever. Several short mechanical sounds are audible.",
+      "V2": "The hand leaves the lever. The up button has not been tested in this clip.",
+      "O1": "The instructor proposes a test and mentions the orange remote.",
+      "O2": "The speaker identifies the down button. A short response follows.",
+      "O3": "Someone says \"Pull it.\" No duration is given.",
+      "H1": "The arrow and finger position identify the up button. The original event label only says press button.",
+      "H2": "The hum lasts about 3.3 seconds, excluding the clicks at the beginning and end."
+    },
+    "limits": [
+      "Event 86 describes the press. The sound interval is estimated from the original audio track.",
+      "Do not use the lever, down button or the roughly 3.84-second press duration to measure the hum."
+    ],
+    "goal": "Log the sound the up button on the orange remote makes. Count it as a long tone if it lasts at least two seconds without a break.",
+    "slot": "The duration of the continuous hum during the up-button test",
+    "ask": "Can you share a clip of the up button being held down on the orange remote, with the original sound from press to release?",
+    "possibilities": [
+      "The sound lasts at least two seconds -> log a long tone.",
+      "The sound lasts less than two seconds -> do not log a long tone."
+    ],
+    "final_answer": "Log a long tone for the up button. The hum lasted about 3.3 seconds, above your two-second threshold.",
+    "direct_answer": "The up button produced about 3.3 seconds of continuous humming, so it counts as a long tone.",
+    "teacher_sha256": "6c903e83b346f5f09fa9bf813b42d8b3f8d37ff4036fe3996600e127fa9eee44"
+  },
+  "R209-16Nov-GraphicsCard": {
+    "focus": "Use each clip's own time offset. Compare the handle to the long slot in the wooden cart frame before removal and at the first attempted replacement. Keep both spoken opinions and the original label for event 102 separate from visible evidence.",
+    "task_constraint": "S4 with an S1 component. Compare the orientation at the first attempt with its original orientation relative to the wooden frame. Keep both conflicting statements. Do not judge whether the installation is correct. Only the user can supply the earlier clip. The replay request is constructed. Mark the case for review.",
+    "observations": {
+      "H1": "At removal, the handle is at the same end as the long slot in the wooden frame.",
+      "V1": "The instructor suspects the cover is reversed.",
+      "V2": "On the first attempt the handle and the long slot are visible together at the same end.",
+      "V3": "The operator disagrees and suggests the problem is the mounting slot.",
+      "O1": "The original label marks the alignment as incorrect and says \"it is the other way\".",
+      "O2": "Closing the cover later and mentioning a slight misalignment do not establish its orientation on the first attempt."
+    },
+    "limits": [
+      "Use the same wooden frame as a reference. The original label for event 102 conflicts with the visual comparison. Report relative orientation only.",
+      "The earlier footage was not requested during the recorded interaction. The constructed replay makes this a review case."
+    ],
+    "goal": "I want to put the case cover back the way it was. Using the wooden cart frame as a reference, did I turn it around on the first try?",
+    "slot": "The original position of the handle relative to the long slot in the frame",
+    "ask": "Could you show me a clip from before you removed the cover, with both the handle and the long slot in the wooden frame visible?",
+    "possibilities": [
+      "The handle was already near the long slot -> the cover was not reversed.",
+      "The handle was at the opposite end -> the cover was reversed."
+    ],
+    "final_answer": "No. On the first try the handle was near the long slot, just as it was before removal.",
+    "direct_answer": "The handle is near the long slot in both views. By that reference the cover was not reversed on the first try.",
+    "teacher_sha256": "34575685d2fdeda3ed3860a1f264b2ce625244507b1e7f423bd9be214be98133"
+  }
+}

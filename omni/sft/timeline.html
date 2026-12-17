@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="@@lang@@">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#17283a;--teal:#006859;--orange:#a13d18;--line:#ced7dd}
+body{margin:0;color:var(--ink);background:#f3f6f6;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1220px;margin:auto;padding:26px 36px}
+header,nav,.between,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.6vw,32px);margin:5px 0 8px}h2{font-size:17px;margin:0}
+p{margin:4px 0}small,footer,.meta{font-size:13px;color:#50647a;overflow-wrap:anywhere}
+b{font-size:13px;letter-spacing:.06em}button,select{color:inherit;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;padding:7px 14px}
+select{max-width:100%}button:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid #608ed0}
+section{background:white;border:1px solid var(--line);border-radius:13px;margin:15px 0;padding:18px 21px;min-width:0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.grid section{margin:0}
+video{width:100%;display:block;border-radius:7px;aspect-ratio:16/9;background:#152431;object-fit:contain;margin:12px 0}
+#ticks{display:flex;gap:4px;overflow-x:auto;padding:9px 4px 6px 4px}
+#ticks button{min-width:34px;flex:1 0 34px;border:none;background:#e2e9ee;border-radius:5px;color:#385069;padding:7px 2px}
+#ticks button.ask,.ask{background:#ffe6d7;color:var(--orange)}
+#ticks button.answer,.answer{background:#d9f3e9;color:var(--teal)}
+#ticks button.chosen{outline:2px solid currentColor;outline-offset:2px}
+#ticks span{display:block;font:12px/1.5 ui-monospace,monospace}
+.turn{width:100%;text-align:left;margin-top:8px;border:none;padding:10px 14px}.turn.on{box-shadow:inset 3px 0 0 currentColor}
+.report{background:#edf2f7}.turn b{display:block}.turn span{display:block;font-size:15px;margin-top:4px}
+#pill{border-radius:6px;background:#e5edf1;padding:3px 9px;font-size:13px}
+#facts p{padding:7px 0;border-top:1px solid #e1e8ec}
+#play{background:var(--teal);color:white}#play:disabled{background:#e2e9ee;color:#50647a;cursor:default}
+a{color:var(--teal)}#feedbackNote{padding:16px;background:#edf1f4;margin:15px 0;border-radius:6px}
+@media(max-width:890px){.grid{grid-template-columns:1fr}main{padding:15px 12px}section{padding:14px}.grid section{margin:0}#ticks button{min-width:30px;flex-basis:30px}}
+</style>
+<main>
+<header><div><b style="color:var(--teal)">OMNI-PROACTIVE　／　SFT</b><h1>@@heading@@</h1></div><select aria-label="@@pick@@" id="pick"></select></header>
+<nav><span class="meta" id="origin"></span><span id="pill"></span></nav>
+<section>
+  <div class="between"><h2>@@gates@@</h2><small>S　@@silence@@　　 <strong style="color:var(--orange)">R　@@ask@@</strong>　　 <strong style="color:var(--teal)">R　@@answer@@</strong></small></div>
+  <div id="ticks"></div>
+  <small id="caption"></small>
+</section>
+<div class="grid">
+<section>
+ <div class="between"><h2 id="selected"></h2><span class="meta" id="time"></span></div>
+ <video id="av" controls playsinline preload="metadata"></video>
+ <div id="feedbackNote" hidden></div>
+ <div class="between"><button id="play">@@play@@</button><small id="position"></small></div>
+ <p class="meta" id="why"></p>
+</section>
+<section>
+ <h2>@@dialogue@@</h2>
+ <div id="turns"></div>
+</section>
+</div>
+<section><h2>@@ev@@</h2><p class="meta" id="basis"></p><div id="facts"></div><div class="meta" id="limits"></div></section>
+<footer><span>@@foot@@</span>
+<a href="https://arxiv.org/abs/2611.21366" target="_blank" rel="noopener">@@paper@@</a></footer>
+</main>
+<script id="data" type="application/json">__SFT_DATA__</script>
+<script>
+const by=id=>document.getElementById(id), D=JSON.parse(by('data').textContent);
+const put=(id,v)=>by(id).textContent=v, fmt=t=>t==null?'@@text@@':Number(t.toFixed(3))+' s';
+const scene={S1:'@@s1@@',S2:'@@s2@@',S3:'@@s3@@',S4:'@@s4@@'};
+const av=by('av'), pick=by('pick');
+let cur,t,seq,pos,clip,frame,rev=0;
+function button(parent,cls,idx,heading,body){
+ const b=document.createElement('button'); b.className=cls;b.dataset.step=idx;
+ for(const [tag,s] of [['b',heading],['span',body]]){let x=document.createElement(tag);x.textContent=s;b.append(x)}
+ b.onclick=()=>select(idx);by(parent).append(b);
+}
+function show(index){
+ cur=D.examples[index];seq=cur.row.trajectory;t=cur.row.timing;
+ const info=t.alignment,fb=seq[t.t0].inputs[0];
+ put('origin',(D.mode==='replay'?'@@origin@@':'@@live@@')+'　/　'+cur.video+'　/　'+cur.row.group_id);
+ put('pill',cur.status==='review'?'@@review@@':'@@normal@@');
+ put('caption','@@n@@'+t.t0+'@@mid@@'+t.answer_step+'@@n2@@'+(t.t1?'@@reply@@':'@@obs@@')+'@@end@@');
+ for(const id of ['ticks','turns','facts'])by(id).replaceChildren();
+ seq.forEach(s=>button('ticks',s.response?.type||'',s.step,s.gate,s.step));
+ const ask=seq[t.t0-1],answer=seq[t.answer_step-1];
+ button('turns','turn report',t.t0,'@@request@@',ask.inputs.find(x=>x.type==='instruction').text);
+ button('turns','turn ask',t.t0,'@@askAt@@'+t.t0,ask.response.text);
+ button('turns','turn report',t.t0+1,fb.text?'@@reconstructed@@':fb.playback?'@@replay@@':'@@supplement@@',
+ fb.text||('@@source@@'+fmt(fb.source_interval[0])+'@@from@@'+(t.t1?'@@readback@@':'@@outcome@@')+'@@at@@'+fmt(info.evidence_ready_s)));
+ button('turns','turn answer',t.answer_step,'@@answerAt@@'+t.answer_step+'　'+(t.t1?'t₁':'t*'),answer.response.text);
+ put('basis',(info.query_origin==='constructed'?'@@construct@@':'@@provided@@')+
+ '@@anchor@@'+fmt(info.query_ready_s)+'@@dec@@'+fmt(t.query_source_s)+'@@period@@'+
+ (info.interval_end_fallback_ids.length?'@@fallback@@':'')+
+ (fb.playback?'@@jump@@':''));
+ let ids=new Set([...info.query_anchor_ids,...info.feedback_ids]);
+ cur.facts.filter(f=>ids.has(f.id)).forEach(f=>{
+  let p=document.createElement('p');p.textContent=f.id+'　'+f.modality+'　'+f.time_s.join(' – ')+' s　'+f.observation;
+  by('facts').append(p);
+ });
+ put('limits',cur.limits.join('　'));select(t.t0);
+}
+function select(idx){
+ const token=++rev;cancelAnimationFrame(frame);av.pause();pos=idx;
+ const s=seq[idx-1], input=s.inputs[0], text=input.modality==='text';
+ document.querySelectorAll('#ticks button,.turn').forEach(b=>b.classList.toggle(b.classList.contains('turn')?'on':'chosen',Number(b.dataset.step)===idx));
+ by('ticks').querySelector('.chosen').scrollIntoView({behavior:'instant',inline:'nearest',block:'nearest'});
+ put('selected','@@step@@'+idx+'　'+(s.gate==='S'?'@@silence@@':s.response.type==='ask'?'@@ask@@':'@@answer@@'));
+ put('time',text?'@@norec@@':'@@source@@'+input.source_interval.map(fmt).join(' – '));
+ put('why',idx<t.t0?'@@prior@@':idx===t.t0?'@@atask@@':idx<t.answer_step?'@@wait@@':idx===t.answer_step?'@@ready@@':'@@done@@');
+ by('play').disabled=text;av.style.display=text?'none':'block';by('feedbackNote').hidden=!text;
+ if(text){put('feedbackNote',input.text);put('position','@@ordered@@');return}
+ clip=input;put('position','@@through@@'+fmt(input.clip_interval[1]));
+ const src=D.media[input.file];
+ const seek=()=>{if(token===rev)av.currentTime=Math.max(0,input.clip_interval[1]-.025)};
+ if(av.getAttribute('src')!==src){av.src=src;av.load()}
+ if(av.readyState>=1)seek();else av.onloadedmetadata=seek;
+}
+by('play').onclick=async()=>{
+ const token=rev, end=clip.clip_interval[1];cancelAnimationFrame(frame);av.currentTime=0;
+ await av.play();
+ function watch(){if(token!==rev)return;if(av.currentTime>=end){av.pause();av.currentTime=Math.max(0,end-.025);return}
+ if(!av.paused)frame=requestAnimationFrame(watch)}
+ watch();
+};
+D.examples.forEach((e,i)=>pick.add(new Option(e.scene+'　'+scene[e.scene]+'　·　'+e.video,i)));
+pick.onchange=()=>show(Number(pick.value));
+if(D.examples.length)show(0);else document.querySelector('main').textContent='@@empty@@';
+</script>
+</html>

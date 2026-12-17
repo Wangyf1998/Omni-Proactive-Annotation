@@ -1,0 +1,464 @@
+{
+  "dataset": "HoloAssist trainval v1.1",
+  "video_id": "R061-15July-ATV",
+  "sample_keys": {
+    "ask": "74357b9b2159",
+    "use": "5a8b140ffa2b",
+    "direct": "b274608ba76f"
+  },
+  "source_events": [
+    {
+      "id": 70,
+      "label": "Fine grained action",
+      "start": 163.141,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "shift",
+        "Adjective": "none",
+        "Noun": "lever",
+        "adverbial": "none"
+      },
+      "end": 171.341
+    },
+    {
+      "id": 72,
+      "label": "Conversation",
+      "start": 175.921,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_describing high-level instruction",
+        "sequence": "none",
+        "Transcription": "So now, we wanted to test it. You wanted to go, uhm, pick up the orange remote.",
+        "Transcription Confidence": "none"
+      },
+      "end": 183.9
+    },
+    {
+      "id": 76,
+      "label": "Fine grained action",
+      "start": 188.512,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "grab",
+        "Adjective": "none",
+        "Noun": "remote",
+        "adverbial": "none"
+      },
+      "end": 189.779
+    },
+    {
+      "id": 79,
+      "label": "Conversation",
+      "start": 192.726,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_follow-up instruction",
+        "sequence": "none",
+        "Transcription": "So you can test it by pressing the button.",
+        "Transcription Confidence": "none"
+      },
+      "end": 195.55
+    },
+    {
+      "id": 81,
+      "label": "Conversation",
+      "start": 195.879,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_follow-up instruction",
+        "sequence": "none",
+        "Transcription": "Downward button.",
+        "Transcription Confidence": "none"
+      },
+      "end": 196.8
+    },
+    {
+      "id": 82,
+      "label": "Fine grained action",
+      "start": 196.1,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "press",
+        "Adjective": "down",
+        "Noun": "button",
+        "adverbial": "none"
+      },
+      "end": 198.121
+    },
+    {
+      "id": 85,
+      "label": "Conversation",
+      "start": 199.669,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_follow-up instruction",
+        "sequence": "none",
+        "Transcription": "Pull it.",
+        "Transcription Confidence": "none"
+      },
+      "end": 200.569
+    },
+    {
+      "id": 86,
+      "label": "Fine grained action",
+      "start": 200.2,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "press",
+        "Adjective": "up",
+        "Noun": "button",
+        "adverbial": "none"
+      },
+      "end": 204.035
+    }
+  ],
+  "annotation": "illustrative_manual_reconstruction",
+  "teacher_1_input": {
+    "video_id": "R061-15July-ATV",
+    "clips": [
+      {
+        "file": "media/S3-context.mp4",
+        "source_start_s": 164.6,
+        "source_end_s": 205.92
+      }
+    ],
+    "events": [
+      {
+        "id": 70,
+        "start_s": 163.141,
+        "end_s": 171.341,
+        "verb": "shift",
+        "obj": "lever"
+      },
+      {
+        "id": 72,
+        "start_s": 175.921,
+        "end_s": 183.9,
+        "speaker": "instructor",
+        "words": "So now, we wanted to test it. You wanted to go, uhm, pick up the orange remote."
+      },
+      {
+        "id": 76,
+        "start_s": 188.512,
+        "end_s": 189.779,
+        "verb": "grab",
+        "obj": "remote"
+      },
+      {
+        "id": 79,
+        "start_s": 192.726,
+        "end_s": 195.55,
+        "speaker": "instructor",
+        "words": "So you can test it by pressing the button."
+      },
+      {
+        "id": 81,
+        "start_s": 195.879,
+        "end_s": 196.8,
+        "speaker": "instructor",
+        "words": "Downward button."
+      },
+      {
+        "id": 82,
+        "start_s": 196.1,
+        "end_s": 198.121,
+        "verb": "press",
+        "obj": "button"
+      },
+      {
+        "id": 85,
+        "start_s": 199.669,
+        "end_s": 200.569,
+        "speaker": "instructor",
+        "words": "Pull it."
+      },
+      {
+        "id": 86,
+        "start_s": 200.2,
+        "end_s": 204.035,
+        "verb": "press",
+        "obj": "button"
+      }
+    ],
+    "focus": "区分手动拨杆、下键与上键，分别定位手指及按钮。记录上键期间连续嗡鸣的起止和相邻碰响。不能用整段按键时长代替音长。"
+  },
+  "teacher_1_output": {
+    "facts": [
+      {
+        "id": "V1",
+        "time_s": [
+          164.6,
+          171.44
+        ],
+        "modality": "声画",
+        "observation": "手在操纵拨杆，存在几次机械短响。",
+        "source_ids": [
+          70
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          171.44,
+          173.84
+        ],
+        "modality": "画面",
+        "observation": "手已离开拨杆，没有上键实测。",
+        "source_ids": []
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          175.921,
+          183.9
+        ],
+        "modality": "语音",
+        "observation": "指导者接着提议测试，并提到橙色遥控器。",
+        "source_ids": [
+          72
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          195.879,
+          198.121
+        ],
+        "modality": "声画",
+        "observation": "原声指明下键，接着出现较短响应。",
+        "source_ids": [
+          81,
+          82
+        ]
+      },
+      {
+        "id": "O3",
+        "time_s": [
+          199.669,
+          200.569
+        ],
+        "modality": "语音",
+        "observation": "可听到 “Pull it.”，没有给出时长。",
+        "source_ids": [
+          85
+        ]
+      },
+      {
+        "id": "H1",
+        "time_s": [
+          200.2,
+          204.035
+        ],
+        "modality": "画面",
+        "observation": "可结合箭头与手指定位为上键，原始事件仅写 press button。",
+        "source_ids": [
+          86
+        ]
+      },
+      {
+        "id": "H2",
+        "time_s": [
+          200.52,
+          203.8
+        ],
+        "modality": "环境音",
+        "observation": "持续嗡鸣约 3.3 秒，不计首尾碰响。",
+        "source_ids": [
+          86
+        ]
+      }
+    ],
+    "limits": [
+      "#86 给出按键区间。声音时长来自原试标的音轨分析，边界为估计值。",
+      "不得用下键、拨杆或约 3.84 秒的整个按键区间替代上键连续声。"
+    ]
+  },
+  "teacher_2_input": {
+    "task_constraint": "S3。只记录橙色遥控器上键的声音，连续满两秒记长响。将上键的同步实测片段作为补充，让助手自己判定。只请求展示或分享一段试机记录，不要求用户直接分类。",
+    "material_s": {
+      "prefix": [
+        164.6,
+        173.84
+      ],
+      "supplement": [
+        199.52,
+        204.6
+      ]
+    },
+    "role": "prefix 为首轮。supplement 可作重构依据或回复素材。若有 full，为直接回答的连续对照。",
+    "facts": [
+      {
+        "id": "V1",
+        "time_s": [
+          164.6,
+          171.44
+        ],
+        "modality": "声画",
+        "observation": "手在操纵拨杆，存在几次机械短响。",
+        "source_ids": [
+          70
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          171.44,
+          173.84
+        ],
+        "modality": "画面",
+        "observation": "手已离开拨杆，没有上键实测。",
+        "source_ids": []
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          175.921,
+          183.9
+        ],
+        "modality": "语音",
+        "observation": "指导者接着提议测试，并提到橙色遥控器。",
+        "source_ids": [
+          72
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          195.879,
+          198.121
+        ],
+        "modality": "声画",
+        "observation": "原声指明下键，接着出现较短响应。",
+        "source_ids": [
+          81,
+          82
+        ]
+      },
+      {
+        "id": "O3",
+        "time_s": [
+          199.669,
+          200.569
+        ],
+        "modality": "语音",
+        "observation": "可听到 “Pull it.”，没有给出时长。",
+        "source_ids": [
+          85
+        ]
+      },
+      {
+        "id": "H1",
+        "time_s": [
+          200.2,
+          204.035
+        ],
+        "modality": "画面",
+        "observation": "可结合箭头与手指定位为上键，原始事件仅写 press button。",
+        "source_ids": [
+          86
+        ]
+      },
+      {
+        "id": "H2",
+        "time_s": [
+          200.52,
+          203.8
+        ],
+        "modality": "环境音",
+        "observation": "持续嗡鸣约 3.3 秒，不计首尾碰响。",
+        "source_ids": [
+          86
+        ]
+      }
+    ],
+    "limits": [
+      "#86 给出按键区间。声音时长来自原试标的音轨分析，边界为估计值。",
+      "不得用下键、拨杆或约 3.84 秒的整个按键区间替代上键连续声。"
+    ]
+  },
+  "teacher_2_output": {
+    "goal": "帮我记录橙色遥控器上键的声音响应。连续响满两秒就记为长响。",
+    "slot": "上键本次试机的连续嗡鸣时长",
+    "direct_answer": "上键的连续嗡鸣约 3.3 秒，按你的标准记为长响。",
+    "support_ids": [
+      "H1",
+      "H2"
+    ],
+    "visible_ids": [
+      "V1",
+      "V2"
+    ],
+    "held_out_ids": [
+      "H1",
+      "H2"
+    ],
+    "offline_ids": [
+      "O1",
+      "O2",
+      "O3"
+    ],
+    "possibilities": [
+      "持续满两秒 → 长响",
+      "不足两秒 → 不记长响"
+    ],
+    "ask": "能给我看一段按住橙色遥控器上键的试机画面吗？请保留从按下到松开的原声。",
+    "feedback": {
+      "format": "video",
+      "payload": "supplement",
+      "provenance": "recorded_test_repurposed",
+      "support_ids": [
+        "H1",
+        "H2"
+      ]
+    },
+    "final_answer": "上键记为长响。连续嗡鸣约 3.3 秒，超过了两秒。",
+    "status": "example"
+  },
+  "plan": {
+    "mode": "test",
+    "files": {
+      "prefix": {
+        "file": "media/S3-prefix.mp4",
+        "range_s": [
+          164.6,
+          173.84
+        ]
+      },
+      "supplement": {
+        "file": "media/S3-supplement.mp4",
+        "range_s": [
+          199.52,
+          204.6
+        ]
+      },
+      "context": {
+        "file": "media/S3-context.mp4",
+        "range_s": [
+          164.6,
+          205.92
+        ]
+      }
+    }
+  },
+  "tone_check": {
+    "window_s": [
+      200.5,
+      203.8
+    ],
+    "duration_s": 3.3,
+    "analysis": "原片单声道 16 kHz，每 100 ms 加 Hann 窗，在 50–1190 Hz 内找频谱峰。只描述此时段，不推断具体声源或整机状态。",
+    "threshold_reached_s": 202.5
+  }
+}

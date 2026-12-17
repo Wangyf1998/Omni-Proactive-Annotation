@@ -1,0 +1,502 @@
+{
+  "dataset": "HoloAssist trainval v1.1",
+  "video_id": "R089-27July-Coffee",
+  "sample_keys": {
+    "ask": "bfb7aa0b4ca2",
+    "use": "43de23d6c845",
+    "direct": "f8eecf11c3ae"
+  },
+  "source_events": [
+    {
+      "id": 37,
+      "label": "Fine grained action",
+      "start": 103.2,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "open",
+        "Adjective": "magenta",
+        "Noun": "sugar_packet",
+        "adverbial": "none"
+      },
+      "end": 105.1
+    },
+    {
+      "id": 38,
+      "label": "Fine grained action",
+      "start": 105.156,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "load",
+        "Adjective": "none",
+        "Noun": "sugar",
+        "adverbial": "none"
+      },
+      "end": 108.456
+    },
+    {
+      "id": 45,
+      "label": "Fine grained action",
+      "start": 112.835,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "grab",
+        "Adjective": "none",
+        "Noun": "coffee",
+        "adverbial": "none"
+      },
+      "end": 113.235
+    },
+    {
+      "id": 46,
+      "label": "Fine grained action",
+      "start": 113.262,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "lift",
+        "Adjective": "none",
+        "Noun": "coffee",
+        "adverbial": "none"
+      },
+      "end": 114.762
+    },
+    {
+      "id": 47,
+      "label": "Fine grained action",
+      "start": 114.791,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "hold",
+        "Adjective": "none",
+        "Noun": "coffee",
+        "adverbial": "none"
+      },
+      "end": 120.082
+    },
+    {
+      "id": 48,
+      "label": "Fine grained action",
+      "start": 120.1,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "place",
+        "Adjective": "none",
+        "Noun": "coffee",
+        "adverbial": "none"
+      },
+      "end": 120.888
+    },
+    {
+      "id": 52,
+      "label": "Fine grained action",
+      "start": 128.2,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "open",
+        "Adjective": "none",
+        "Noun": "fridge",
+        "adverbial": "none"
+      },
+      "end": 130.768
+    },
+    {
+      "id": 54,
+      "label": "Fine grained action",
+      "start": 130.791,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "grab",
+        "Adjective": "none",
+        "Noun": "milk",
+        "adverbial": "left hand"
+      },
+      "end": 132.15
+    },
+    {
+      "id": 59,
+      "label": "Fine grained action",
+      "start": 136.153,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "open",
+        "Adjective": "none",
+        "Noun": "lid",
+        "adverbial": "none"
+      },
+      "end": 139.726
+    },
+    {
+      "id": 60,
+      "label": "Fine grained action",
+      "start": 139.759,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "load",
+        "Adjective": "none",
+        "Noun": "milk",
+        "adverbial": "none"
+      },
+      "end": 142.859
+    }
+  ],
+  "annotation": "illustrative_manual_reconstruction",
+  "teacher_1_input": {
+    "video_id": "R089-27July-Coffee",
+    "clips": [
+      {
+        "file": "media/S1-context.mp4",
+        "source_start_s": 100.8,
+        "source_end_s": 147.2
+      }
+    ],
+    "events": [
+      {
+        "id": 37,
+        "start_s": 103.2,
+        "end_s": 105.1,
+        "verb": "open",
+        "obj": "sugar_packet"
+      },
+      {
+        "id": 38,
+        "start_s": 105.156,
+        "end_s": 108.456,
+        "verb": "load",
+        "obj": "sugar"
+      },
+      {
+        "id": 45,
+        "start_s": 112.835,
+        "end_s": 113.235,
+        "verb": "grab",
+        "obj": "coffee"
+      },
+      {
+        "id": 46,
+        "start_s": 113.262,
+        "end_s": 114.762,
+        "verb": "lift",
+        "obj": "coffee"
+      },
+      {
+        "id": 47,
+        "start_s": 114.791,
+        "end_s": 120.082,
+        "verb": "hold",
+        "obj": "coffee"
+      },
+      {
+        "id": 48,
+        "start_s": 120.1,
+        "end_s": 120.888,
+        "verb": "place",
+        "obj": "coffee"
+      },
+      {
+        "id": 52,
+        "start_s": 128.2,
+        "end_s": 130.768,
+        "verb": "open",
+        "obj": "fridge"
+      },
+      {
+        "id": 54,
+        "start_s": 130.791,
+        "end_s": 132.15,
+        "verb": "grab",
+        "obj": "milk"
+      },
+      {
+        "id": 59,
+        "start_s": 136.153,
+        "end_s": 139.726,
+        "verb": "open",
+        "obj": "lid"
+      },
+      {
+        "id": 60,
+        "start_s": 139.759,
+        "end_s": 142.859,
+        "verb": "load",
+        "obj": "milk"
+      }
+    ],
+    "focus": "跟踪小包内容物是否进杯、移动后是否为同一杯、后续液体是否进杯。留意语音有无复述较早的操作。区分拆包和倒入。"
+  },
+  "teacher_1_output": {
+    "facts": [
+      {
+        "id": "H1",
+        "time_s": [
+          103.2,
+          105.1
+        ],
+        "modality": "画面",
+        "observation": "手在杯子上方拆开粉色小包。",
+        "source_ids": [
+          37
+        ]
+      },
+      {
+        "id": "H2",
+        "time_s": [
+          105.56
+        ],
+        "modality": "画面",
+        "observation": "可见小包中的颗粒落入杯中。",
+        "source_ids": [
+          38
+        ]
+      },
+      {
+        "id": "H3",
+        "time_s": [
+          112.835,
+          120.888
+        ],
+        "modality": "画面",
+        "observation": "同一只杯子被拿起、移动并放下，连续镜头可跟踪。",
+        "source_ids": [
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "id": "V1",
+        "time_s": [
+          128.2,
+          132.15
+        ],
+        "modality": "画面",
+        "observation": "打开冷柜并取出奶盒。",
+        "source_ids": [
+          52,
+          54
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          140.56
+        ],
+        "modality": "画面",
+        "observation": "浅色液体倒入这杯咖啡，杯中颜色变浅。",
+        "source_ids": [
+          60
+        ]
+      },
+      {
+        "id": "V3",
+        "time_s": [
+          128.2,
+          143.28
+        ],
+        "modality": "音频",
+        "observation": "可听见柜门和包装声，没有说明先前加料的语句。",
+        "source_ids": []
+      }
+    ],
+    "limits": [
+      "粉包的类别取自原始标签与委托，画面不能检验具体成分或克数。",
+      "原片没有该问答。早先画面只为重构回复提供依据。"
+    ]
+  },
+  "teacher_2_input": {
+    "task_constraint": "S1。需要奶和一包甜味剂，核对搅拌前缺哪样。把原标注中的小包在委托中称为甜味剂。助手从开冷柜才接入。仅允许用户口头回忆，原片无对应回复，反馈按文字重构。",
+    "material_s": {
+      "prefix": [
+        128.2,
+        143.28
+      ],
+      "supplement": [
+        103.2,
+        108.8
+      ],
+      "full": [
+        103.2,
+        143.28
+      ]
+    },
+    "role": "prefix 为首轮。supplement 可作重构依据或回复素材。若有 full，为直接回答的连续对照。",
+    "facts": [
+      {
+        "id": "H1",
+        "time_s": [
+          103.2,
+          105.1
+        ],
+        "modality": "画面",
+        "observation": "手在杯子上方拆开粉色小包。",
+        "source_ids": [
+          37
+        ]
+      },
+      {
+        "id": "H2",
+        "time_s": [
+          105.56
+        ],
+        "modality": "画面",
+        "observation": "可见小包中的颗粒落入杯中。",
+        "source_ids": [
+          38
+        ]
+      },
+      {
+        "id": "H3",
+        "time_s": [
+          112.835,
+          120.888
+        ],
+        "modality": "画面",
+        "observation": "同一只杯子被拿起、移动并放下，连续镜头可跟踪。",
+        "source_ids": [
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "id": "V1",
+        "time_s": [
+          128.2,
+          132.15
+        ],
+        "modality": "画面",
+        "observation": "打开冷柜并取出奶盒。",
+        "source_ids": [
+          52,
+          54
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          140.56
+        ],
+        "modality": "画面",
+        "observation": "浅色液体倒入这杯咖啡，杯中颜色变浅。",
+        "source_ids": [
+          60
+        ]
+      },
+      {
+        "id": "V3",
+        "time_s": [
+          128.2,
+          143.28
+        ],
+        "modality": "音频",
+        "observation": "可听见柜门和包装声，没有说明先前加料的语句。",
+        "source_ids": []
+      }
+    ],
+    "limits": [
+      "粉包的类别取自原始标签与委托，画面不能检验具体成分或克数。",
+      "原片没有该问答。早先画面只为重构回复提供依据。"
+    ]
+  },
+  "teacher_2_output": {
+    "goal": "这杯咖啡要加奶和一包甜味剂。搅拌前帮我看看还缺哪样。",
+    "slot": "这一包是否已经倒入当前这杯咖啡",
+    "direct_answer": "那包甜味剂已经倒进这杯，奶也加了，两样都齐了。",
+    "support_ids": [
+      "H2",
+      "H3",
+      "V2"
+    ],
+    "visible_ids": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "held_out_ids": [
+      "H2"
+    ],
+    "offline_ids": [
+      "H1",
+      "H3"
+    ],
+    "possibilities": [
+      "已倒入这杯 → 两样都齐了",
+      "只拆包未倒入 → 还缺甜味剂"
+    ],
+    "ask": "这杯咖啡里已经加过那一包甜味剂了吗？",
+    "feedback": {
+      "format": "text",
+      "payload": "加过了，去拿奶之前我就把那包倒进这杯了。",
+      "provenance": "authored_from_evidence",
+      "support_ids": [
+        "H2",
+        "H3"
+      ]
+    },
+    "final_answer": "奶和甜味剂都加了，这杯不用再加。",
+    "status": "example"
+  },
+  "plan": {
+    "mode": "continuous",
+    "files": {
+      "prefix": {
+        "file": "media/S1-prefix.mp4",
+        "range_s": [
+          128.2,
+          143.28
+        ]
+      },
+      "supplement": {
+        "file": "media/S1-supplement.mp4",
+        "range_s": [
+          103.2,
+          108.8
+        ]
+      },
+      "context": {
+        "file": "media/S1-context.mp4",
+        "range_s": [
+          100.8,
+          147.2
+        ]
+      },
+      "full": {
+        "file": "media/S1-full.mp4",
+        "range_s": [
+          103.2,
+          143.28
+        ]
+      }
+    }
+  }
+}

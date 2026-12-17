@@ -1,0 +1,356 @@
+{
+  "dataset": "HoloAssist trainval v1.1",
+  "video_id": "R076-21July-Navvis",
+  "sample_keys": {
+    "ask": "74ca4b906b3e",
+    "use": "d475a44d24ce",
+    "direct": "5b94c1005eb9"
+  },
+  "source_events": [
+    {
+      "id": 65,
+      "label": "Conversation",
+      "start": 241.997,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_follow-up instruction",
+        "sequence": "none",
+        "Transcription": "Click on your hand",
+        "Transcription Confidence": "none"
+      },
+      "end": 244.091
+    },
+    {
+      "id": 66,
+      "label": "Conversation",
+      "start": 245.112,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_ask questions",
+        "sequence": "none",
+        "Transcription": "And what?",
+        "Transcription Confidence": "none",
+        "Conversation Purpose -- Other": "none"
+      },
+      "end": 246.512
+    },
+    {
+      "id": 67,
+      "label": "Conversation",
+      "start": 247.012,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-reply-to-student_follow-up instruction",
+        "sequence": "none",
+        "Transcription": "Click on the hand.",
+        "Transcription Confidence": "none"
+      },
+      "end": 248.279
+    },
+    {
+      "id": 68,
+      "label": "Conversation",
+      "start": 248.791,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_other",
+        "sequence": "none",
+        "Transcription": "Okay.",
+        "Transcription Confidence": "none",
+        "Conversation Purpose -- Other": "Affirmation"
+      },
+      "end": 249.491
+    },
+    {
+      "id": 69,
+      "label": "Conversation",
+      "start": 249.921,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-reply-to-student_other",
+        "sequence": "none",
+        "Transcription": "What you see on the screen?",
+        "Transcription Confidence": "none"
+      },
+      "end": 252.297
+    },
+    {
+      "id": 70,
+      "label": "Conversation",
+      "start": 252.344,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_other",
+        "sequence": "none",
+        "Transcription": "Just a regular menu.",
+        "Transcription Confidence": "none",
+        "Conversation Purpose -- Other": "none"
+      },
+      "end": 255.044
+    }
+  ],
+  "annotation": "illustrative_manual_reconstruction",
+  "teacher_1_input": {
+    "video_id": "R076-21July-Navvis",
+    "clips": [
+      {
+        "file": "media/S2-context.mp4",
+        "source_start_s": 239.6,
+        "source_end_s": 256.8
+      }
+    ],
+    "events": [
+      {
+        "id": 65,
+        "start_s": 241.997,
+        "end_s": 244.091,
+        "speaker": "instructor",
+        "words": "Click on your hand"
+      },
+      {
+        "id": 66,
+        "start_s": 245.112,
+        "end_s": 246.512,
+        "speaker": "student",
+        "words": "And what?"
+      },
+      {
+        "id": 67,
+        "start_s": 247.012,
+        "end_s": 248.279,
+        "speaker": "instructor",
+        "words": "Click on the hand."
+      },
+      {
+        "id": 68,
+        "start_s": 248.791,
+        "end_s": 249.491,
+        "speaker": "student",
+        "words": "Okay."
+      },
+      {
+        "id": 69,
+        "start_s": 249.921,
+        "end_s": 252.297,
+        "speaker": "instructor",
+        "words": "What you see on the screen?"
+      },
+      {
+        "id": 70,
+        "start_s": 252.344,
+        "end_s": 255.044,
+        "speaker": "student",
+        "words": "Just a regular menu."
+      }
+    ],
+    "focus": "分清点击指令、应声、请求读回与实际读回。记录操作者原话和说话区间。检查相机里是否有可直接读出的页面内容。"
+  },
+  "teacher_1_output": {
+    "facts": [
+      {
+        "id": "V1",
+        "time_s": [
+          240,
+          248.56
+        ],
+        "modality": "画面",
+        "observation": "相机朝向饮品区，看不到操作者眼前的页面。",
+        "source_ids": []
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          241.997,
+          248.279
+        ],
+        "modality": "语音",
+        "observation": "指导者两次要求点击手形图标，中间操作者反问。没有读出页面类型。",
+        "source_ids": [
+          65,
+          66,
+          67
+        ]
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          248.791,
+          249.491
+        ],
+        "modality": "语音",
+        "observation": "操作者说 “Okay.”，未报告结果。",
+        "source_ids": [
+          68
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          249.921,
+          252.297
+        ],
+        "modality": "语音",
+        "observation": "指导者问 “What you see on the screen?”",
+        "source_ids": [
+          69
+        ]
+      },
+      {
+        "id": "H1",
+        "time_s": [
+          252.344,
+          255.044
+        ],
+        "modality": "语音",
+        "observation": "操作者回答 “Just a regular menu.”",
+        "source_ids": [
+          70
+        ]
+      }
+    ],
+    "limits": [
+      "屏幕始终无法独立辨读。只能确认操作者报告了页面类型。",
+      "能否继续由委托的条件决定，不判断设备的其他状态。"
+    ]
+  },
+  "teacher_2_input": {
+    "task_constraint": "S2。用户需要回到普通菜单才可继续。助手接替最后一次请求读回的指导者。此前的点击指令保留。用自然中文改写真人提问。恢复时只给原始读回音视频，避免重复输入原指导者提问。",
+    "material_s": {
+      "prefix": [
+        240,
+        248.56
+      ],
+      "supplement": [
+        252.32,
+        255.36
+      ]
+    },
+    "role": "prefix 为首轮。supplement 可作重构依据或回复素材。若有 full，为直接回答的连续对照。",
+    "facts": [
+      {
+        "id": "V1",
+        "time_s": [
+          240,
+          248.56
+        ],
+        "modality": "画面",
+        "observation": "相机朝向饮品区，看不到操作者眼前的页面。",
+        "source_ids": []
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          241.997,
+          248.279
+        ],
+        "modality": "语音",
+        "observation": "指导者两次要求点击手形图标，中间操作者反问。没有读出页面类型。",
+        "source_ids": [
+          65,
+          66,
+          67
+        ]
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          248.791,
+          249.491
+        ],
+        "modality": "语音",
+        "observation": "操作者说 “Okay.”，未报告结果。",
+        "source_ids": [
+          68
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          249.921,
+          252.297
+        ],
+        "modality": "语音",
+        "observation": "指导者问 “What you see on the screen?”",
+        "source_ids": [
+          69
+        ]
+      },
+      {
+        "id": "H1",
+        "time_s": [
+          252.344,
+          255.044
+        ],
+        "modality": "语音",
+        "observation": "操作者回答 “Just a regular menu.”",
+        "source_ids": [
+          70
+        ]
+      }
+    ],
+    "limits": [
+      "屏幕始终无法独立辨读。只能确认操作者报告了页面类型。",
+      "能否继续由委托的条件决定，不判断设备的其他状态。"
+    ]
+  },
+  "teacher_2_output": {
+    "goal": "回到普通菜单才能继续。帮我看这一步能不能往下走。",
+    "slot": "操作者当前看到的页面类型",
+    "direct_answer": "按你刚才的读回，已经回到普通菜单，可以继续。",
+    "support_ids": [
+      "H1"
+    ],
+    "visible_ids": [
+      "V1",
+      "V2"
+    ],
+    "held_out_ids": [
+      "H1"
+    ],
+    "offline_ids": [
+      "O1",
+      "O2"
+    ],
+    "possibilities": [
+      "报告普通菜单 → 可以继续",
+      "报告其他页面 → 尚未满足条件"
+    ],
+    "ask": "你现在看到的是什么页面？",
+    "feedback": {
+      "format": "video",
+      "payload": "supplement",
+      "provenance": "recorded_requested",
+      "support_ids": [
+        "H1"
+      ]
+    },
+    "final_answer": "你说现在是普通菜单，已经满足条件，可以继续了。",
+    "status": "example"
+  },
+  "plan": {
+    "mode": "report",
+    "files": {
+      "prefix": {
+        "file": "media/S2-prefix.mp4",
+        "range_s": [
+          240,
+          248.56
+        ]
+      },
+      "supplement": {
+        "file": "media/S2-supplement.mp4",
+        "range_s": [
+          252.32,
+          255.36
+        ]
+      },
+      "context": {
+        "file": "media/S2-context.mp4",
+        "range_s": [
+          239.6,
+          256.8
+        ]
+      }
+    }
+  }
+}

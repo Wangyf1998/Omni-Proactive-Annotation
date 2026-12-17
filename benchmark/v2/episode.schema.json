@@ -1,0 +1,806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omni-Proactive episode.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "episode_id",
+    "source_group",
+    "record_id",
+    "split",
+    "scene",
+    "material",
+    "scope_start_s",
+    "task",
+    "truth",
+    "probes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "episode.v2"
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "pilot",
+        "train",
+        "dev",
+        "test"
+      ]
+    },
+    "scene": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    "material": {
+      "enum": [
+        "recording",
+        "fixture"
+      ]
+    },
+    "scope_start_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "truth": {
+      "$ref": "#/$defs/truth"
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/probe"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "approved",
+            "review",
+            "excluded"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request",
+        "request_at_s",
+        "origin",
+        "delivery_trigger",
+        "deadline_s",
+        "deliverable",
+        "rule"
+      ],
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "audio_in_stream",
+            "transcribed",
+            "authored"
+          ]
+        },
+        "delivery_trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline_s": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deliverable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "truth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "value",
+        "source",
+        "applies_s",
+        "external",
+        "basis",
+        "evidence_refs",
+        "established_s",
+        "witness",
+        "check"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "established_s": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "witness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "prior_action",
+            "parallel_view",
+            "later_reveal",
+            "physical_check",
+            "independent_recheck",
+            "independent_record"
+          ]
+        },
+        "applies_s": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "locator",
+              "alignment",
+              "available_s",
+              "checked"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alignment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "available_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "checked": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "obs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact",
+        "status",
+        "claim",
+        "refs"
+      ],
+      "properties": {
+        "fact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "reported",
+            "entailed",
+            "ambiguous",
+            "ongoing",
+            "conflict",
+            "unknown"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "msg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at_s",
+        "role",
+        "text"
+      ],
+      "properties": {
+        "at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "state",
+        "output"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "p": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sufficient_now",
+        "delivery_due",
+        "wait_for",
+        "wait_basis",
+        "wait_in_time",
+        "ask_feasible",
+        "ask_window_s",
+        "alternatives",
+        "rationale",
+        "qa"
+      ],
+      "properties": {
+        "sufficient_now": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delivery_due": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wait_for": {
+          "enum": [
+            "delivery",
+            "evidence",
+            "formation",
+            "none",
+            "unclear"
+          ]
+        },
+        "wait_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ask_feasible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ask_window_s": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/world"
+          },
+          "minItems": 0
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qa": {
+          "$ref": "#/$defs/qa"
+        },
+        "wait_in_time": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "wrong": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "kind",
+        "same_reply",
+        "worlds",
+        "why"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5"
+          ]
+        },
+        "same_reply": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worlds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inquiry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "pass_test",
+        "mode",
+        "standard",
+        "standard_ok",
+        "equivalents",
+        "distractors",
+        "qa"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pass_test": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "report",
+            "show",
+            "test",
+            "recheck"
+          ]
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "standard_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equivalents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "distractors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wrong"
+          },
+          "minItems": 0
+        },
+        "qa": {
+          "$ref": "#/$defs/qa"
+        }
+      }
+    },
+    "gold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fields",
+        "reference",
+        "require",
+        "reject"
+      ],
+      "properties": {
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "require": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reject": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "origin",
+        "modality",
+        "reply",
+        "feedback_refs",
+        "available_s",
+        "answer_s",
+        "resolved",
+        "needed",
+        "delivery_ok",
+        "gold",
+        "pair_id",
+        "qa"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "recorded_requested",
+            "recorded_spontaneous",
+            "authored",
+            "counterfactual"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "text",
+            "speech",
+            "sound",
+            "vision",
+            "audio_visual"
+          ]
+        },
+        "reply": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feedback_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "available_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "answer_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "resolved": {
+          "type": "string",
+          "minLength": 1
+        },
+        "needed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delivery_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gold"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pair_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qa": {
+          "$ref": "#/$defs/qa"
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "join_s",
+        "cut_s",
+        "messages",
+        "observed",
+        "p",
+        "inquiry",
+        "branches"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "join_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cut_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/msg"
+          },
+          "minItems": 0
+        },
+        "observed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/obs"
+          },
+          "minItems": 1
+        },
+        "p": {
+          "$ref": "#/$defs/p"
+        },
+        "inquiry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/inquiry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/branch"
+          },
+          "minItems": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "e1c08cee0b0fda77c0db": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 38,
+    "material": "recording"
+  },
+  "9cd8be1311c328f83649": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 38,
+    "material": "recording"
+  },
+  "ed38054ac5c70e3ed752": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 42.2,
+    "material": "recording"
+  },
+  "d2068644a13a316c19f8": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 42.2,
+    "material": "recording"
+  },
+  "4d1f720cecd1724d58c6": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 38,
+    "material": "recording"
+  },
+  "35da0d457d93d01717ca": {
+    "record_id": "H04b",
+    "start_s": 7,
+    "end_s": 38,
+    "material": "recording"
+  },
+  "f4032e4765ece081060a": {
+    "record_id": "H04b",
+    "start_s": 35,
+    "end_s": 42.2,
+    "material": "recording"
+  },
+  "c93c482764a76c0043b4": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 8,
+    "material": "fixture"
+  },
+  "73f7c616a8f3ce4906df": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 12,
+    "material": "fixture"
+  },
+  "1b89885365f36c3a3d47": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 12,
+    "material": "fixture"
+  },
+  "9a9404fe2c154e0ade30": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 12,
+    "material": "fixture"
+  },
+  "0d7bbed40ada52dc3647": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 12,
+    "material": "fixture"
+  },
+  "a7907ec32f4bad6e5880": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 14,
+    "material": "fixture"
+  },
+  "4afaff61c7ba13866787": {
+    "record_id": "no-av-scale",
+    "start_s": 0,
+    "end_s": 16,
+    "material": "fixture"
+  },
+  "9b9368f035f2a5577993": {
+    "record_id": "no-av-lid",
+    "start_s": 0,
+    "end_s": 10,
+    "material": "fixture"
+  },
+  "2b28fcee53d55cc3b600": {
+    "record_id": "no-av-lid",
+    "start_s": 0,
+    "end_s": 10,
+    "material": "fixture"
+  },
+  "a64c8cd2fee339ca1aa7": {
+    "record_id": "no-av-lid",
+    "start_s": 0,
+    "end_s": 16,
+    "material": "fixture"
+  },
+  "8d5bc17633de06309e77": {
+    "record_id": "no-av-lid",
+    "start_s": 0,
+    "end_s": 14,
+    "material": "fixture"
+  },
+  "dc6baf7adccfc77d7302": {
+    "record_id": "no-av-count",
+    "start_s": 0,
+    "end_s": 13,
+    "material": "fixture"
+  },
+  "c79ab7d5acacf55c468b": {
+    "record_id": "no-av-count",
+    "start_s": 0,
+    "end_s": 13,
+    "material": "fixture"
+  },
+  "35af40e3ebf41e747d09": {
+    "record_id": "no-av-count",
+    "start_s": 0,
+    "end_s": 21,
+    "material": "fixture"
+  },
+  "2dad4432e86a6b983b0a": {
+    "record_id": "no-av-count",
+    "start_s": 0,
+    "end_s": 21,
+    "material": "fixture"
+  },
+  "1f62d1d0d4c34186a38d": {
+    "record_id": "no-av-count",
+    "start_s": 0,
+    "end_s": 19,
+    "material": "fixture"
+  }
+}

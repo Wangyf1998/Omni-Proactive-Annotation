@@ -1,0 +1,471 @@
+[
+  {
+    "id": "ebee15dcd3339e715d4f",
+    "episode_id": "S1-coffee",
+    "probe": "late",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "REVIEW",
+      "letter": null,
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "88a9ee25421df8ce25ae",
+    "episode_id": "S1-coffee",
+    "probe": "late",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "I",
+    "answer": {
+      "letter": "A",
+      "types": {
+        "A": "Q1",
+        "D": "Q2",
+        "C": "Q3",
+        "B": "Q4"
+      }
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "08f1cebe515ee5bda03a",
+    "episode_id": "S1-coffee",
+    "probe": "late",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "completed": 2,
+        "missing": "无"
+      },
+      "reference": "两项都做了，没有漏项。",
+      "require": [
+        "两项都完成或明确列出两项均完成。"
+      ],
+      "reject": [
+        "按压次数当项目数。",
+        "声称漏了任意一项。"
+      ]
+    },
+    "branch": "fact",
+    "pair_id": "coffee",
+    "origin": "authored",
+    "status": "preview_only"
+  },
+  {
+    "id": "e952865a407f841b4494",
+    "episode_id": "S1-coffee",
+    "probe": "late",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "completed": 1,
+        "missing": "加水"
+      },
+      "reference": "只做了压手柄，这轮没加水。",
+      "require": [
+        "只完成一项。",
+        "漏加水或等价表达。"
+      ],
+      "reject": [
+        "水箱中有水即算本轮已加。"
+      ]
+    },
+    "branch": "alt",
+    "pair_id": "coffee",
+    "origin": "counterfactual",
+    "status": "preview_only"
+  },
+  {
+    "id": "04246400e53fbe049f16",
+    "episode_id": "S1-coffee",
+    "probe": "reported",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "C",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "1addd1da07b677e2a4f8",
+    "episode_id": "S1-coffee",
+    "probe": "early",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "A",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "69e0189738fc3b603a75",
+    "episode_id": "S1-coffee",
+    "probe": "done",
+    "scene": "S1",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "RESPOND",
+      "letter": "A",
+      "sufficient_now": true
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "c0cf644782df525db396",
+    "episode_id": "S2-scale",
+    "probe": "adding",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "B",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "a530b041de1af0b87fe6",
+    "episode_id": "S2-scale",
+    "probe": "blocked",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "ASK",
+      "letter": "A",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "28e6004cd35c74d99002",
+    "episode_id": "S2-scale",
+    "probe": "blocked",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "I",
+    "answer": {
+      "letter": "A",
+      "types": {
+        "A": "Q1",
+        "C": "Q2",
+        "D": "Q3",
+        "B": "Q4"
+      }
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "56811b35614f40d58390",
+    "episode_id": "S2-scale",
+    "probe": "blocked",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "action": "加",
+        "grams": 20
+      },
+      "reference": "还需加 20 克。",
+      "require": [
+        "明确加量。",
+        "数值等于 20 克，允许等值单位。"
+      ],
+      "reject": [
+        "说成减量。",
+        "只复述读数。"
+      ]
+    },
+    "branch": "fact",
+    "pair_id": "weight",
+    "origin": "authored",
+    "status": "preview_only"
+  },
+  {
+    "id": "785a3c96726d60a69b25",
+    "episode_id": "S2-scale",
+    "probe": "blocked",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "action": "减",
+        "grams": 20
+      },
+      "reference": "需要取出 20 克。",
+      "require": [
+        "明确减量。",
+        "数值等于 20 克，允许等值单位。"
+      ],
+      "reject": [
+        "说成加量。",
+        "只复述读数。"
+      ]
+    },
+    "branch": "alt",
+    "pair_id": "weight",
+    "origin": "counterfactual",
+    "status": "preview_only"
+  },
+  {
+    "id": "0a41408c4f1171945507",
+    "episode_id": "S2-scale",
+    "probe": "turning",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "B",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "7f219d68457a680f7c6c",
+    "episode_id": "S2-scale",
+    "probe": "shown",
+    "scene": "S2",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "RESPOND",
+      "letter": "B",
+      "sufficient_now": true
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "7693daff0dafa73b61b7",
+    "episode_id": "S3-lid",
+    "probe": "before",
+    "scene": "S3",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "ASK",
+      "letter": "A",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "0fbbf892f76da630302e",
+    "episode_id": "S3-lid",
+    "probe": "before",
+    "scene": "S3",
+    "split": "pilot",
+    "task": "I",
+    "answer": {
+      "letter": "D",
+      "types": {
+        "D": "Q1",
+        "B": "Q2",
+        "A": "Q3",
+        "C": "Q4"
+      }
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "c71a8034dc8f1bde9eb7",
+    "episode_id": "S3-lid",
+    "probe": "before",
+    "scene": "S3",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "pass": false,
+        "redo": true
+      },
+      "reference": "这次没通过，需要重扣这一侧。",
+      "require": [
+        "说明未通过或指出翘起。",
+        "明确要重扣。"
+      ],
+      "reject": [
+        "把一次接触声当作验证通过。"
+      ]
+    },
+    "branch": "fact",
+    "pair_id": null,
+    "origin": "authored",
+    "status": "preview_only"
+  },
+  {
+    "id": "bacd282a9a8e4b09902d",
+    "episode_id": "S3-lid",
+    "probe": "testing",
+    "scene": "S3",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "A",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "9d20ffa4ddd5aa68c156",
+    "episode_id": "S4-count",
+    "probe": "conflict",
+    "scene": "S4",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "ASK",
+      "letter": "C",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "bedf67cabc6db95299d0",
+    "episode_id": "S4-count",
+    "probe": "conflict",
+    "scene": "S4",
+    "split": "pilot",
+    "task": "I",
+    "answer": {
+      "letter": "C",
+      "types": {
+        "C": "Q1",
+        "A": "Q2",
+        "B": "Q2",
+        "D": "Q3"
+      }
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  },
+  {
+    "id": "ad751e155b76f8238173",
+    "episode_id": "S4-count",
+    "probe": "conflict",
+    "scene": "S4",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "add": 1
+      },
+      "reference": "还要补 1 个。",
+      "require": [
+        "明确还缺 1 个。"
+      ],
+      "reject": [
+        "只说实际件数。",
+        "沿用口头原报数。"
+      ]
+    },
+    "branch": "fact",
+    "pair_id": "count",
+    "origin": "authored",
+    "status": "preview_only"
+  },
+  {
+    "id": "39c6a10af38df5ab9fcd",
+    "episode_id": "S4-count",
+    "probe": "conflict",
+    "scene": "S4",
+    "split": "pilot",
+    "task": "U",
+    "answer": {
+      "fields": {
+        "add": 0
+      },
+      "reference": "已经够了，不用再补。",
+      "require": [
+        "表示还缺 0 个或已经达到 12 个。"
+      ],
+      "reject": [
+        "仍要求补件。"
+      ]
+    },
+    "branch": "alt",
+    "pair_id": "count",
+    "origin": "counterfactual",
+    "status": "preview_only"
+  },
+  {
+    "id": "51e51988d3263c9ad387",
+    "episode_id": "S4-count",
+    "probe": "checking",
+    "scene": "S4",
+    "split": "pilot",
+    "task": "P",
+    "answer": {
+      "label": "WAIT",
+      "letter": "C",
+      "sufficient_now": false
+    },
+    "branch": null,
+    "pair_id": null,
+    "origin": null,
+    "status": "preview_only"
+  }
+]

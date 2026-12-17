@@ -1,0 +1,46 @@
+{
+  "datasets": {
+    "holoassist": {
+      "recordings": 1758,
+      "events": 181552,
+      "missing_media": 1758,
+      "S1": 3440,
+      "S3": 1275,
+      "S4": 273,
+      "S2": 28
+    },
+    "hd_epic": {
+      "recordings": 156,
+      "events": 111234,
+      "missing_media": 156,
+      "S1": 307,
+      "S3": 227,
+      "S2": 150
+    },
+    "captaincook4d": {
+      "recordings": 384,
+      "events": 5413,
+      "missing_media": 384,
+      "S1": 491,
+      "S3": 81
+    }
+  },
+  "rule_proposals": 6272,
+  "by_scene": {
+    "S1": 4238,
+    "S2": 178,
+    "S3": 1583,
+    "S4": 273
+  },
+  "by_rule": {
+    "prior_change_then_later_action": 4238,
+    "request_then_readback": 6,
+    "check_with_response": 36,
+    "conflict_then_recheck": 188,
+    "attribute_reveal": 169,
+    "physical_check": 1547,
+    "operator_readback": 3,
+    "conflict_with_earlier_view": 85
+  },
+  "with_media": 0
+}

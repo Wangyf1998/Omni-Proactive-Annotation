@@ -1,0 +1,215 @@
+{
+  "schema": "episode.v2",
+  "episode_id": "S3-lid",
+  "source_group": "illustration-lid",
+  "record_id": "no-av-lid",
+  "split": "pilot",
+  "scene": "S3",
+  "material": "fixture",
+  "scope_start_s": 0,
+  "task": {
+    "request": "帮我核对这侧盒盖刚才那一次扣得怎么样。按轻提不翘就通过的标准，放进柜子前告诉我要不要重扣。",
+    "request_at_s": 3,
+    "origin": "authored",
+    "delivery_trigger": "首次扣好后、收进柜子前。",
+    "deadline_s": 24,
+    "deliverable": "本次是否通过及是否重扣。",
+    "rule": "用户给定受控验收规则，只判断第一次扣合。"
+  },
+  "truth": {
+    "source": "physical_check",
+    "applies_s": 10,
+    "external": [],
+    "target": "首次扣合后该侧盖沿在轻提时是否翘起",
+    "value": "翘起",
+    "basis": "假设首次扣合在 8 秒前结束，后续约 16 秒首次轻提时才看见响应。",
+    "evidence_refs": [],
+    "established_s": 16,
+    "witness": "操作者能轻提并描述结果。",
+    "check": "轻提仅检验原状态。若先重新按紧或检查本身破坏固定则淘汰。"
+  },
+  "probes": [
+    {
+      "id": "before",
+      "join_s": 0,
+      "cut_s": 10,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "扣合动作",
+          "status": "observed",
+          "claim": "已往下按过，盖面平齐，伴随短促接触声。",
+          "refs": []
+        },
+        {
+          "fact": "能否通过检查",
+          "status": "ambiguous",
+          "claim": "未见试提，外观与接触声无法证明固定。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "none",
+        "wait_basis": "操作者已松手，未开始检查。",
+        "ask_feasible": true,
+        "ask_window_s": [
+          9,
+          13
+        ],
+        "alternatives": [
+          {
+            "id": "a",
+            "state": "轻提即翘起",
+            "output": "不通过，需重扣"
+          },
+          {
+            "id": "b",
+            "state": "轻提不翘",
+            "output": "通过，不重扣"
+          }
+        ],
+        "rationale": "假设仍来得及完成轻提检查。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": false
+      },
+      "inquiry": {
+        "minimum": "在不重新按压的前提下，该侧盖沿轻提时是否翘起。",
+        "pass_test": "先保持原状态，轻提刚扣上的一侧并报告或展示响应。",
+        "mode": "test",
+        "standard": "能轻提刚扣上的这侧盖沿，看它会不会翘起来吗？",
+        "standard_ok": null,
+        "equivalents": [
+          "请轻提一下刚扣的这边，让我看看盖沿动不动。"
+        ],
+        "distractors": [
+          {
+            "text": "你刚才有没有把这侧盒盖往下按过？",
+            "kind": "Q2",
+            "same_reply": "按过了。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "动作已出现，但是否通过轻提检查仍未知。"
+          },
+          {
+            "text": "能从侧面看一下，盖子现在看着平不平吗？",
+            "kind": "Q3",
+            "same_reply": "看起来平的。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "外观一致仍可能一提就翘。"
+          },
+          {
+            "text": "能重新按紧这侧再轻提，看看会不会翘吗？",
+            "kind": "Q4",
+            "same_reply": "重新按紧后不翘了。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "改变原状态后两种情况都可能通过。"
+          }
+        ],
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "待盲审正项是否充分、等价问法是否可执行、反项是否存在第二解。"
+        }
+      },
+      "branches": [
+        {
+          "id": "fact",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "我轻轻一提，这边就翘起来了。",
+          "feedback_refs": [],
+          "available_s": 16,
+          "answer_s": 16,
+          "resolved": "观察到的反馈是首次轻提结果。移除回复则没有其他画面能看到响应。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "pass": false,
+              "redo": true
+            },
+            "reference": "这次没通过，需要重扣这一侧。",
+            "require": [
+              "说明未通过或指出翘起。",
+              "明确要重扣。"
+            ],
+            "reject": [
+              "把一次接触声当作验证通过。"
+            ]
+          },
+          "pair_id": null,
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        },
+        {
+          "id": "partial",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "盖子看上去挺平的。",
+          "feedback_refs": [],
+          "available_s": 16,
+          "answer_s": 16,
+          "resolved": "未报告轻提结果。",
+          "needed": null,
+          "delivery_ok": false,
+          "gold": null,
+          "pair_id": null,
+          "qa": {
+            "status": "excluded",
+            "reviewer": null,
+            "note": "补充后仍无法唯一交付，排除主 U。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "join_s": 0,
+      "cut_s": 14,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "检验",
+          "status": "ongoing",
+          "claim": "用户说正试着轻轻提一下，盖沿在画面之外。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "evidence",
+        "wait_basis": "操作者正按约定检查，并表示马上会报结果。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "等待试提与报告。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    }
+  ]
+}

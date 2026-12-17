@@ -1,0 +1,22 @@
+{
+  "mode": "replay",
+  "language": "zh",
+  "models": {},
+  "preview": true,
+  "candidates": 4,
+  "status": {
+    "ok": 3,
+    "review": 1
+  },
+  "scripts": 6,
+  "review_scripts": 2,
+  "requests": {
+    "evidence": 0,
+    "interaction": 0
+  },
+  "cache_hits": 0,
+  "timing": "alive_adapted_v1",
+  "seed": 42,
+  "instances": 12,
+  "review_instances": 4
+}

@@ -1,0 +1,435 @@
+{
+  "dataset": "HoloAssist trainval v1.1",
+  "video_id": "R209-16Nov-GraphicsCard",
+  "sample_keys": {
+    "ask": "a12ebe95ab88",
+    "use": "d8e7873ede5a",
+    "direct": "c37aa8f403ae"
+  },
+  "source_events": [
+    {
+      "id": 16,
+      "label": "Fine grained action",
+      "start": 34.148,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "open",
+        "Adjective": "none",
+        "Noun": "cover",
+        "adverbial": "none"
+      },
+      "end": 36.5
+    },
+    {
+      "id": 100,
+      "label": "Fine grained action",
+      "start": 180.033,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "place",
+        "Adjective": "none",
+        "Noun": "cover",
+        "adverbial": "none"
+      },
+      "end": 183.211
+    },
+    {
+      "id": 102,
+      "label": "Fine grained action",
+      "start": 183.288,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Wrong Action, corrected by instructor verbally",
+        "Incorrect Action Explanation": "it is the other way",
+        "Incorrect Action Corrected by": "103",
+        "Verb": "align",
+        "Adjective": "none",
+        "Noun": "cover",
+        "adverbial": "none"
+      },
+      "end": 188.05
+    },
+    {
+      "id": 103,
+      "label": "Conversation",
+      "start": 186.45,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "instructor-start-conversation_correct the wrong action",
+        "sequence": "102",
+        "Transcription": "I think is the other way.",
+        "Transcription Confidence": "none"
+      },
+      "end": 187.804
+    },
+    {
+      "id": 106,
+      "label": "Conversation",
+      "start": 189.453,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_other",
+        "Transcription": "No, it's just these slots.",
+        "Conversation Purpose -- Other": "none"
+      },
+      "end": 193.008
+    },
+    {
+      "id": 109,
+      "label": "Conversation",
+      "start": 196.95,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_other",
+        "Transcription": "There we go.",
+        "Conversation Purpose -- Other": "none"
+      },
+      "end": 197.55
+    },
+    {
+      "id": 110,
+      "label": "Fine grained action",
+      "start": 196.958,
+      "type": "range",
+      "attributes": {
+        "Action Correctness": "Correct Action",
+        "Incorrect Action Explanation": "none",
+        "Incorrect Action Corrected by": "none",
+        "Verb": "close",
+        "Adjective": "none",
+        "Noun": "cover",
+        "adverbial": "none"
+      },
+      "end": 199.6
+    },
+    {
+      "id": 111,
+      "label": "Conversation",
+      "start": 198.852,
+      "type": "range",
+      "attributes": {
+        "Conversation Purpose": "student-start-conversation_other",
+        "Transcription": "Ever so slightly misaligned.",
+        "Transcription Confidence": "none",
+        "Conversation Purpose -- Other": "none"
+      },
+      "end": 201.752
+    }
+  ],
+  "annotation": "illustrative_manual_reconstruction",
+  "teacher_1_input": {
+    "video_id": "R209-16Nov-GraphicsCard",
+    "clips": [
+      {
+        "file": "media/S4-supplement.mp4",
+        "source_start_s": 32.6,
+        "source_end_s": 36.68
+      },
+      {
+        "file": "media/S4-context.mp4",
+        "source_start_s": 175.6,
+        "source_end_s": 202
+      }
+    ],
+    "events": [
+      {
+        "id": 16,
+        "start_s": 34.148,
+        "end_s": 36.5,
+        "verb": "open",
+        "obj": "cover"
+      },
+      {
+        "id": 100,
+        "start_s": 180.033,
+        "end_s": 183.211,
+        "verb": "place",
+        "obj": "cover"
+      },
+      {
+        "id": 102,
+        "start_s": 183.288,
+        "end_s": 188.05,
+        "verb": "align",
+        "obj": "cover",
+        "source_comment": "it is the other way"
+      },
+      {
+        "id": 103,
+        "start_s": 186.45,
+        "end_s": 187.804,
+        "speaker": "instructor",
+        "words": "I think is the other way."
+      },
+      {
+        "id": 106,
+        "start_s": 189.453,
+        "end_s": 193.008,
+        "speaker": "student",
+        "words": "No, it's just these slots."
+      },
+      {
+        "id": 109,
+        "start_s": 196.95,
+        "end_s": 197.55,
+        "speaker": "student",
+        "words": "There we go."
+      },
+      {
+        "id": 110,
+        "start_s": 196.958,
+        "end_s": 199.6,
+        "verb": "close",
+        "obj": "cover"
+      },
+      {
+        "id": 111,
+        "start_s": 198.852,
+        "end_s": 201.752,
+        "speaker": "student",
+        "words": "Ever so slightly misaligned."
+      }
+    ],
+    "focus": "核对两段独立素材的时间偏移。分别报告拆前和首次试放时拉手相对推车木框长孔的位置，保留两种说法和 #102 原标签，不把语音判断直接当真值。"
+  },
+  "teacher_1_output": {
+    "facts": [
+      {
+        "id": "H1",
+        "time_s": [
+          34.56
+        ],
+        "modality": "画面",
+        "observation": "拆盖时拉手和推车木框长孔位于同一端。",
+        "source_ids": [
+          16
+        ]
+      },
+      {
+        "id": "V1",
+        "time_s": [
+          186.45,
+          187.804
+        ],
+        "modality": "语音",
+        "observation": "指导者怀疑方向反了。",
+        "source_ids": [
+          103
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          187.48
+        ],
+        "modality": "画面",
+        "observation": "第一次试放时可以同时看到拉手和木框长孔，两者同端。",
+        "source_ids": [
+          102
+        ]
+      },
+      {
+        "id": "V3",
+        "time_s": [
+          189.453,
+          193.008
+        ],
+        "modality": "语音",
+        "observation": "操作者否认，认为问题在卡槽。",
+        "source_ids": [
+          106
+        ]
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          183.288,
+          188.05
+        ],
+        "modality": "原标签",
+        "observation": "原标注把这次对齐记为错误，说明为 it is the other way。",
+        "source_ids": [
+          102
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          196.95,
+          201.752
+        ],
+        "modality": "声画",
+        "observation": "后续合盖及关于略有错位的说法不能单独证明首次相对方向。",
+        "source_ids": [
+          109,
+          110,
+          111
+        ]
+      }
+    ],
+    "limits": [
+      "使用相同推车木框作相对参照。#102 的错误标签与比对所得结论有张力，仅回答相对朝向。",
+      "现场没有实际调取早期画面，回放由构造者提供。单列待复核。"
+    ]
+  },
+  "teacher_2_input": {
+    "task_constraint": "S4 兼有 S1。只判断第一次试放相对推车木框是否掉头，不判断是否安装正确。两段争论都保留。设用户能够分享拆盖前的短片，助手不能自行调取。请求回放为情境重构，标记 review。",
+    "material_s": {
+      "prefix": [
+        178.8,
+        193.16
+      ],
+      "supplement": [
+        32.6,
+        36.68
+      ]
+    },
+    "role": "prefix 为首轮。supplement 可作重构依据或回复素材。若有 full，为直接回答的连续对照。",
+    "facts": [
+      {
+        "id": "H1",
+        "time_s": [
+          34.56
+        ],
+        "modality": "画面",
+        "observation": "拆盖时拉手和推车木框长孔位于同一端。",
+        "source_ids": [
+          16
+        ]
+      },
+      {
+        "id": "V1",
+        "time_s": [
+          186.45,
+          187.804
+        ],
+        "modality": "语音",
+        "observation": "指导者怀疑方向反了。",
+        "source_ids": [
+          103
+        ]
+      },
+      {
+        "id": "V2",
+        "time_s": [
+          187.48
+        ],
+        "modality": "画面",
+        "observation": "第一次试放时可以同时看到拉手和木框长孔，两者同端。",
+        "source_ids": [
+          102
+        ]
+      },
+      {
+        "id": "V3",
+        "time_s": [
+          189.453,
+          193.008
+        ],
+        "modality": "语音",
+        "observation": "操作者否认，认为问题在卡槽。",
+        "source_ids": [
+          106
+        ]
+      },
+      {
+        "id": "O1",
+        "time_s": [
+          183.288,
+          188.05
+        ],
+        "modality": "原标签",
+        "observation": "原标注把这次对齐记为错误，说明为 it is the other way。",
+        "source_ids": [
+          102
+        ]
+      },
+      {
+        "id": "O2",
+        "time_s": [
+          196.95,
+          201.752
+        ],
+        "modality": "声画",
+        "observation": "后续合盖及关于略有错位的说法不能单独证明首次相对方向。",
+        "source_ids": [
+          109,
+          110,
+          111
+        ]
+      }
+    ],
+    "limits": [
+      "使用相同推车木框作相对参照。#102 的错误标签与比对所得结论有张力，仅回答相对朝向。",
+      "现场没有实际调取早期画面，回放由构造者提供。单列待复核。"
+    ]
+  },
+  "teacher_2_output": {
+    "goal": "我要把机箱盖按原来的方向装回去。以推车木框为准，帮我看看刚才第一次放回时有没有掉头。",
+    "slot": "拆盖前拉手与木框长孔的相对位置",
+    "direct_answer": "两段画面中的拉手都靠木框长孔这一端，按这个参照，第一次试放没有掉头。",
+    "support_ids": [
+      "H1",
+      "V2"
+    ],
+    "visible_ids": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "held_out_ids": [
+      "H1"
+    ],
+    "offline_ids": [
+      "O1",
+      "O2"
+    ],
+    "possibilities": [
+      "拆前也靠长孔端 → 首次试放没掉头",
+      "拆前靠另一端 → 首次试放掉头"
+    ],
+    "ask": "能发一下拆盖前的画面吗？最好能同时看清盖板拉手和推车木框上的长孔。",
+    "feedback": {
+      "format": "video",
+      "payload": "supplement",
+      "provenance": "recorded_history_replayed",
+      "support_ids": [
+        "H1"
+      ]
+    },
+    "final_answer": "以推车木框为准，第一次试放没有掉头。拆前和试放时，拉手都靠近长孔那一端。",
+    "status": "review"
+  },
+  "plan": {
+    "mode": "replay",
+    "files": {
+      "prefix": {
+        "file": "media/S4-prefix.mp4",
+        "range_s": [
+          178.8,
+          193.16
+        ]
+      },
+      "supplement": {
+        "file": "media/S4-supplement.mp4",
+        "range_s": [
+          32.6,
+          36.68
+        ]
+      },
+      "context": {
+        "file": "media/S4-context.mp4",
+        "range_s": [
+          175.6,
+          202
+        ]
+      }
+    }
+  }
+}

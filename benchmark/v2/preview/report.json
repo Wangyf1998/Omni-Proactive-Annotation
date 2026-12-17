@@ -1,0 +1,18 @@
+{
+  "mode": "preview_only",
+  "av_link_checked": true,
+  "media_rendered": false,
+  "counts": {
+    "P_candidate_REVIEW": 1,
+    "P_plans": 12,
+    "I_plans": 4,
+    "U_plans": 7,
+    "unresolved_or_unusable": 2,
+    "pairs": 3,
+    "P_candidate_WAIT": 6,
+    "P_candidate_RESPOND": 2,
+    "P_candidate_ASK": 3,
+    "episodes": 4,
+    "source_groups": 4
+  }
+}

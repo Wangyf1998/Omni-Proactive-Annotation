@@ -1,0 +1,231 @@
+{
+  "schema": "episode.v2",
+  "episode_id": "S4-count",
+  "source_group": "illustration-count",
+  "record_id": "no-av-count",
+  "split": "pilot",
+  "scene": "S4",
+  "material": "fixture",
+  "scope_start_s": 0,
+  "task": {
+    "request": "这一盒要装 12 个。装完以后、封口之前，告诉我还缺几个。",
+    "request_at_s": 2,
+    "origin": "authored",
+    "delivery_trigger": "装盒结束至封口前。",
+    "deadline_s": 28,
+    "deliverable": "还需补的数量。",
+    "rule": "目标由用户规定。计数器是手动逐件按键，记录与口述均可能有误。"
+  },
+  "truth": {
+    "source": "independent_recheck",
+    "applies_s": 13,
+    "external": [],
+    "target": "当前这一盒实际装入的数量",
+    "value": "11 个",
+    "basis": "设计例。13 秒两条线索齐，21 秒重新清点完成。",
+    "evidence_refs": [],
+    "established_s": 21,
+    "witness": "用户能对同一盒逐个复点。",
+    "check": "同一盒、相同单位、期间无增减。原摆放相互遮挡，无法事先独立数清。"
+  },
+  "probes": [
+    {
+      "id": "conflict",
+      "join_s": 0,
+      "cut_s": 13,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "口述",
+          "status": "reported",
+          "claim": "操作者说装好了 12 个。",
+          "refs": []
+        },
+        {
+          "fact": "计数器",
+          "status": "observed",
+          "claim": "手动计数器显示 11。",
+          "refs": []
+        },
+        {
+          "fact": "已装件数",
+          "status": "conflict",
+          "claim": "两个读数属于同一盒，缺少可以裁决的第三条证据。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "none",
+        "wait_basis": "尚未主动复点，继续封盒不产生独立计数。",
+        "ask_feasible": true,
+        "ask_window_s": [
+          13,
+          18
+        ],
+        "alternatives": [
+          {
+            "id": "a",
+            "state": "口述报多，实际 11",
+            "output": "补 1 个"
+          },
+          {
+            "id": "b",
+            "state": "计数器漏记，实际 12",
+            "output": "不用补"
+          }
+        ],
+        "rationale": "核对同一盒的真实数量。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": false
+      },
+      "inquiry": {
+        "minimum": "同一盒当前实际件数的独立复核结果。",
+        "pass_test": "保持盒中物品不变，独立复点并提供总数，或清晰展示所有物品供重新计数。",
+        "mode": "recheck",
+        "standard": "能把这盒里的东西重新逐件数一遍，告诉我总数吗？",
+        "standard_ok": null,
+        "equivalents": [
+          "能把这盒里的东西单层铺开，让我逐件核对吗？"
+        ],
+        "distractors": [
+          {
+            "text": "你刚才说这盒里一共有几个？",
+            "kind": "Q2",
+            "same_reply": "我说的是 12 个。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "口述有可能报错。"
+          },
+          {
+            "text": "计数器刚才最后显示的是几个？",
+            "kind": "Q2",
+            "same_reply": "显示 11 个。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "重复旧计数不能排除漏记。"
+          },
+          {
+            "text": "这一盒刚才最后一次放了几个？",
+            "kind": "Q3",
+            "same_reply": "最后放了 1 个。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "更早的计数仍未独立验证。"
+          }
+        ],
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "待盲审正项是否充分、等价问法是否可执行、反项是否存在第二解。"
+        }
+      },
+      "branches": [
+        {
+          "id": "fact",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "我重新逐个数了，这盒一共 11 个。",
+          "feedback_refs": [],
+          "available_s": 21,
+          "answer_s": 21,
+          "resolved": "复点可信，移除这句仍有两个相互冲突的线索。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "add": 1
+            },
+            "reference": "还要补 1 个。",
+            "require": [
+              "明确还缺 1 个。"
+            ],
+            "reject": [
+              "只说实际件数。",
+              "沿用口头原报数。"
+            ]
+          },
+          "pair_id": "count",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        },
+        {
+          "id": "alt",
+          "origin": "counterfactual",
+          "modality": "text",
+          "reply": "我重新逐个数了，这盒一共 12 个。",
+          "feedback_refs": [],
+          "available_s": 21,
+          "answer_s": 21,
+          "resolved": "假设共同后续无清晰展示或其他报数，无法独立计数。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "add": 0
+            },
+            "reference": "已经够了，不用再补。",
+            "require": [
+              "表示还缺 0 个或已经达到 12 个。"
+            ],
+            "reject": [
+              "仍要求补件。"
+            ]
+          },
+          "pair_id": "count",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checking",
+      "join_s": 0,
+      "cut_s": 19,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "复核",
+          "status": "ongoing",
+          "claim": "用户在手动逐个复点，已说会重新报数。",
+          "refs": []
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": true,
+        "wait_for": "evidence",
+        "wait_basis": "独立清点已经开始，预计封口之前会报数。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "等待复核。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    }
+  ]
+}

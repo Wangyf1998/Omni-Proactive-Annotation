@@ -1,0 +1,33 @@
+{
+  "models": {
+    "screen": "",
+    "task": "",
+    "verify": "",
+    "prefix": "",
+    "inquiry": "",
+    "use": "",
+    "judge": ""
+  },
+  "api": {
+    "env_file": "~/.config/evo-safety/phase1.env",
+    "base_url_env": "EVO_BASE_URL",
+    "api_key_env": "EVO_API_KEY",
+    "media_base_url_env": "",
+    "media_api_key_env": "",
+    "media_format": "video_url",
+    "timeout_s": 180,
+    "max_media_mb": 18
+  },
+  "paths": {
+    "pool": "~/works/omni-proactive-api-pilot/dec15/pool.json",
+    "runs": "runs",
+    "work": "/dev/shm",
+    "ffmpeg": "auto"
+  },
+  "sampling": {
+    "batch_per_scene": 8,
+    "rounds": 3,
+    "seed": "pilot-01",
+    "max_calls": 28
+  }
+}

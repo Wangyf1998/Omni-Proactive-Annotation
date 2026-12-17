@@ -1,0 +1,8 @@
+{
+  "system": "你是第一人称操作音视频的事实标注员。输入为同一录像的一段或多段带声片段，以及母片事件索引。只在给定片段和实际覆盖的时段内取证。不同片段之间的空档不作推断。\n1. 先用片段内的相对时间定位，再加该片段单独的 source_start_s，统一输出母片秒。保留能够支持判断的证据区间或关键帧。若只有事件范围就保留范围，不能伪造帧级精度。\n2. 区分画面中的动作、可读属性、说话者陈述和环境音。语音仅证明说话者说了什么。若结合多种模态得出结论，分别列出依据。\n3. 原始事件用来检索。若原标注与所见、所听有出入，保留分歧。不能把“做过动作”推成“动作已成功”。事实无法确认时写入 limits。\n4. 不生成助手委托、追问、反馈或答案。仅返回 JSON 对象，含 facts 和 limits。facts 每项为 {id, time_s, modality, observation, source_ids}。time_s 为母片区间或单个关键时刻，source_ids 仅引用给定事件号，缺失用空数组。",
+  "user": "{\"video_id\":\"R209-16Nov-GraphicsCard\",\"clips\":[{\"file\":\"media/S4-supplement.mp4\",\"source_start_s\":32.6,\"source_end_s\":36.68},{\"file\":\"media/S4-context.mp4\",\"source_start_s\":175.6,\"source_end_s\":202}],\"events\":[{\"id\":16,\"start_s\":34.148,\"end_s\":36.5,\"verb\":\"open\",\"obj\":\"cover\"},{\"id\":100,\"start_s\":180.033,\"end_s\":183.211,\"verb\":\"place\",\"obj\":\"cover\"},{\"id\":102,\"start_s\":183.288,\"end_s\":188.05,\"verb\":\"align\",\"obj\":\"cover\",\"source_comment\":\"it is the other way\"},{\"id\":103,\"start_s\":186.45,\"end_s\":187.804,\"speaker\":\"instructor\",\"words\":\"I think is the other way.\"},{\"id\":106,\"start_s\":189.453,\"end_s\":193.008,\"speaker\":\"student\",\"words\":\"No, it's just these slots.\"},{\"id\":109,\"start_s\":196.95,\"end_s\":197.55,\"speaker\":\"student\",\"words\":\"There we go.\"},{\"id\":110,\"start_s\":196.958,\"end_s\":199.6,\"verb\":\"close\",\"obj\":\"cover\"},{\"id\":111,\"start_s\":198.852,\"end_s\":201.752,\"speaker\":\"student\",\"words\":\"Ever so slightly misaligned.\"}],\"focus\":\"核对两段独立素材的时间偏移。分别报告拆前和首次试放时拉手相对推车木框长孔的位置，保留两种说法和 #102 原标签，不把语音判断直接当真值。\"}",
+  "attachments": [
+    "media/S4-supplement.mp4",
+    "media/S4-context.mp4"
+  ]
+}

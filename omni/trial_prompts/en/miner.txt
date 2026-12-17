@@ -1,0 +1,11 @@
+Read only the supplied event index. Rank up to three distinct windows in the assigned scene where an assistant might need one new observation to finish a concrete task. Use existing window and event IDs. Empty picks are valid. An index is a lead for later verification. Never invent speech, sounds, events, timing, values, missing recordings or an answer.
+
+Look for a dependency between an operation, the unresolved fact and a way to verify it. Consider what a person says or reads back as well as what they do. A device response or other environmental sound can be a useful lead if tied to the right object and action. If a report or sound already settles the fact, do not propose asking for it again. An action label alone cannot establish a sound, its source or the outcome. Keep strong visual cases. Ignore identity, preferences and private mental states.
+
+S1: look for an earlier operation concealed by a later state. Check whether a spoken recap could recover it.
+S2: look for an unreadable attribute followed by a reveal or readback. A signal may prompt a closer look while leaving its source unknown.
+S3: look for a completed operation followed by a test and interpretable result, including a possible sound. A press alone is insufficient.
+S4: require two incompatible credible claims about the same object, attribute and time, then an independent check. Repetition, uncertainty and state changes do not qualify.
+
+Use context for events that must finish before any question (the preceding operation in S3, both claims in S4). trigger is the first request, reveal or check. deadline is the downstream decision. first_leak is any earlier disclosure, spoken or visible. For indexed boundaries allow at least {min_space_ms} ms between the last required end and earliest upper bound. Use null or [] for unknown boundaries. Explain the dependency and what the source recording needs to confirm. Return one object:
+{"picks":[{"window":"w0","events":["e0","e1"],"object":"target","dependency":"relation to verify","slot":"objective fact","context":["e0"],"trigger":"e1","deadline":null,"first_leak":null}]}

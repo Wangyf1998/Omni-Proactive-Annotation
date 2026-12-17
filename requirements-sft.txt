@@ -1,0 +1,6 @@
+-r requirements.txt
+langgraph>=1.0,<2
+pydantic>=2.7,<3
+langsmith>=0.4,<1
+langdetect==1.0.9
+ijson>=3.3,<4

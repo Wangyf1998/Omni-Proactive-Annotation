@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data: blob: file:; img-src 'self' data: blob: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Omni-Proactive · HoloAssist 追问测试</title>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="34" height="34" role="img" aria-label="Omni-Proactive" viewBox="0 0 36 36"><path fill="#103c39" d="M4 3h28a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H16l-7 5v-5H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3"/><path d="M8 15v4m5-10v15m5-12v10m5-14v17m5-11v5" stroke="#d5efa3" stroke-width="2.2" stroke-linecap="round"/></svg><b>Omni-Proactive</b><span>HoloAssist</span></div>
+<div class="tools"><div class="toggle"><button id="test">试做</button><button id="teach">讲解</button></div><button id="save" class="linebtn">导出作答</button></div>
+</div></header>
+<main class="wrap">
+<div class="title"><div><div class="eyebrow">STREAMING AUDIO &amp; VIDEO　 /　 04 × 03</div><h1>此刻，助手该追问吗？</h1></div>
+<div class="progress"><div><span>作答进度</span><b id="score"></b></div><div class="track"><i id="bar"></i></div></div>
+</div>
+<nav id="cases" aria-label="切换四段录像"></nav>
+<section class="board">
+<div class="left">
+<div class="card screen">
+<div class="mediabar"><div><b class="led"></b><strong id="where"></strong></div><span id="rec"></span></div>
+<div class="player"><video id="video" playsinline controls preload="auto" aria-label="第一人称原声录像"></video>
+<div id="error" hidden>浏览器未能播放这段视频。请用 Edge 或 Chrome 打开，文件夹版需保留 media 目录。</div></div>
+<div class="times"><span><span id="timekind">母片</span> <b id="stamp"></b> 秒</span><span id="bounds"></span></div>
+<div class="rail"><div id="fill"></div></div>
+<div class="control"><div id="mediaChoices"></div><button id="cc" aria-pressed="false">中文听译</button></div>
+<div id="caption" hidden></div>
+</div>
+<div id="footnote"></div>
+<div id="compare" class="card" hidden></div>
+<div class="card evidence" id="evidence" hidden>
+<div class="evtop"><div><div class="eyebrow">EVIDENCE</div><h3>原片核验</h3></div><span id="evnote">点击时间跳转</span></div>
+<div id="events"></div><div id="limits"></div>
+</div></div>
+<div class="right">
+<div class="card sheet"><div id="tabs" role="group" aria-label="选择能力"></div>
+<div class="paper">
+<div class="goal"><b>用户委托</b><p id="goal"></p></div>
+<div id="extra"></div>
+<div id="prompt"></div>
+<div id="response"></div>
+<div id="act"></div>
+<div id="reveal"></div>
+</div></div>
+<div id="hint"></div>
+</div></section>
+<div id="lesson" hidden></div>
+<section class="tail">
+<details><summary>数据与标注说明</summary>
+<p>四段均为 HoloAssist 第一人称录像，使用数据集公开的变调音轨。为便于听清，片段做了裁切、缩放、响度增益和限幅，保留原有时序。画面没有合成，也没有配制用户语音。</p>
+<p>委托、选项、参考答案和中文听译由助手直接查看原片后编写，没有调用标注 API。只有 S2 的补充语句是原声应答。其余三条的文字反馈依据真实操作或声音重构。反事实仅用于讨论。</p>
+<p>每条录像有三道独立题。感知和问询使用同一个物理截断的音视频文件。使用题直接给出标准追问和反馈，可另看支持它的原片。自由回答由读者按评分点自行比对。讲解、跳转和查看使用题都会暴露信息，建议按顺序试做。</p>
+<p>四条均是专门挑出的追问示例，不能据此估计整体准确率或比较模型。S4 依靠接入前的独立参照消解现场分歧，属于交叉示例。没有做独立盲审或人工验收。浏览器不向外发送作答数据，刷新前可导出。</p>
+<div class="credits"><a href="https://holoassist.github.io/" target="_blank" rel="noopener noreferrer">Wang 等 · HoloAssist · ICCV 2023</a><button class="linebtn" id="annotations">导出完整标注 JSON</button><button class="linebtn" id="licensebtn">数据许可</button></div>
+<pre id="license" hidden></pre>
+</details>
+<div class="bottom"><span>HoloAssist　 /　 trainval v1.1　·　手工试标</span><span>4 段原片　·　12 道题　·　仅供研究讨论</span></div>
+</section></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="terms" type="application/json">@@LICENSE@@</script>
+<script id="pack" type="application/json">@@PACK@@</script>
+<script>@@JS@@</script>
+</body></html>

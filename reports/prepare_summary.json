@@ -1,0 +1,89 @@
+{
+  "mode": "prepare-only",
+  "language": "en",
+  "models": {},
+  "preview": false,
+  "timing": null,
+  "selection": "rules",
+  "seed": 42,
+  "candidates": 9,
+  "status": {
+    "prepared": 9
+  },
+  "by_scene": {
+    "S1": {
+      "prepared": 5
+    },
+    "S2": {
+      "prepared": 1
+    },
+    "S3": {
+      "prepared": 2
+    },
+    "S4": {
+      "prepared": 1
+    }
+  },
+  "by_dataset": {
+    "hd_epic": {
+      "prepared": 3
+    },
+    "holoassist": {
+      "prepared": 5
+    },
+    "captaincook4d": {
+      "prepared": 1
+    }
+  },
+  "not_started": 0,
+  "index": {
+    "datasets": {
+      "holoassist": {
+        "recordings": 1758,
+        "events": 181552,
+        "missing_media": 1755,
+        "located_recordings": 3,
+        "S1": 3,
+        "S2": 1,
+        "S4": 1
+      },
+      "hd_epic": {
+        "recordings": 156,
+        "events": 111234,
+        "located_recordings": 1,
+        "S1": 2,
+        "S3": 1,
+        "missing_media": 155
+      },
+      "captaincook4d": {
+        "recordings": 384,
+        "events": 5413,
+        "missing_media": 383,
+        "located_recordings": 1,
+        "S3": 1
+      }
+    },
+    "rule_proposals": 9,
+    "by_scene": {
+      "S1": 5,
+      "S2": 1,
+      "S3": 2,
+      "S4": 1
+    },
+    "by_rule": {
+      "prior_change_then_later_action": 5,
+      "request_then_readback": 1,
+      "physical_check": 1,
+      "conflict_with_earlier_view": 1,
+      "check_with_response": 1
+    },
+    "with_media": 9
+  },
+  "requests": {},
+  "request_cap": 0,
+  "cache_hits": 0,
+  "scripts": 0,
+  "instances": 0,
+  "review_scripts": 0,
+  "review_instances": 0
+}

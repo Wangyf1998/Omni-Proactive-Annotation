@@ -1,0 +1,67 @@
+{
+  "mode": "prepare-only",
+  "language": "en",
+  "models": {},
+  "preview": false,
+  "timing": null,
+  "selection": "rules",
+  "seed": 42,
+  "candidates": 4,
+  "status": {
+    "prepared": 4
+  },
+  "by_scene": {
+    "S1": {
+      "prepared": 1
+    },
+    "S2": {
+      "prepared": 1
+    },
+    "S3": {
+      "prepared": 1
+    },
+    "S4": {
+      "prepared": 1
+    }
+  },
+  "by_dataset": {
+    "holoassist": {
+      "prepared": 4
+    }
+  },
+  "not_started": 0,
+  "index": {
+    "datasets": {
+      "holoassist": {
+        "recordings": 4,
+        "events": 32,
+        "located_recordings": 4,
+        "S1": 3,
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      }
+    },
+    "rule_proposals": 6,
+    "by_scene": {
+      "S1": 3,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1
+    },
+    "by_rule": {
+      "prior_change_then_later_action": 3,
+      "request_then_readback": 1,
+      "physical_check": 1,
+      "conflict_with_earlier_view": 1
+    },
+    "with_media": 6
+  },
+  "requests": {},
+  "request_cap": 0,
+  "cache_hits": 0,
+  "scripts": 0,
+  "instances": 0,
+  "review_scripts": 0,
+  "review_instances": 0
+}

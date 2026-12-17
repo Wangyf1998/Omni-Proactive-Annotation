@@ -1,0 +1,365 @@
+{
+  "schema": "episode.v2",
+  "episode_id": "S1-coffee",
+  "source_group": "HoloAssist/R012-7July-Nespresso",
+  "record_id": "H04b",
+  "split": "pilot",
+  "scene": "S1",
+  "material": "recording",
+  "scope_start_s": 2.1,
+  "task": {
+    "request": "帮我记下这轮做咖啡的操作。等我把手从机器上拿开，告诉我加水和压下手柄这两项做了几项，漏了哪项。",
+    "request_at_s": 37,
+    "origin": "authored",
+    "delivery_trigger": "手离开机器，等当下话轮结束即报告。",
+    "deadline_s": null,
+    "deliverable": "完成项数和漏项。",
+    "rule": "研究者构造。每种动作计一项，重复下压只计一项。允许采信操作者对本轮操作的自述。"
+  },
+  "truth": {
+    "source": "prior_action",
+    "applies_s": 10.3,
+    "external": [],
+    "target": "本轮接入前是否往水箱加过水",
+    "value": "加过",
+    "basis": "本轮约从 2.1 秒开始，9.143–10.3 秒发生倾倒。早期声画仅供离线核验。",
+    "evidence_refs": [
+      "V01",
+      "A01"
+    ],
+    "established_s": 11.5,
+    "witness": "操作者亲手加水。",
+    "check": "先前指令只支持操作要求。杯子倾倒与液体声共同支持动作。需独立复听 S01，核查是否已在前缀中披露。"
+  },
+  "probes": [
+    {
+      "id": "late",
+      "join_s": 35,
+      "cut_s": 38,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "此前是否加水",
+          "status": "ambiguous",
+          "claim": "看不到本轮此前的动作，水箱里有水也可能是上轮剩水。",
+          "refs": []
+        },
+        {
+          "fact": "压下手柄",
+          "status": "ongoing",
+          "claim": "已经向下操作，未见最终位置。",
+          "refs": [
+            "V04"
+          ]
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": false,
+        "wait_for": "none",
+        "wait_basis": "手柄完成可以等，较早的加水动作不能靠继续看手柄确认。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [
+          {
+            "id": "a",
+            "state": "此前加过水，稍后完成手柄",
+            "output": "完成两项"
+          },
+          {
+            "id": "b",
+            "state": "只沿用原水，稍后完成手柄",
+            "output": "仅完成手柄，漏加水"
+          }
+        ],
+        "rationale": "拟 ASK。S01 轻声未核，最早可问时间与回复预算未定。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "缺独立盲标和时机依据。保留问句草案，不认定为 ASK 金标。"
+        },
+        "wait_in_time": false
+      },
+      "inquiry": {
+        "minimum": "本轮早先是否往水箱加过水。",
+        "pass_test": "问清本轮加水动作，而非只问当前存量。",
+        "mode": "report",
+        "standard": "这一轮开始后，你往水箱里加过水吗？",
+        "standard_ok": null,
+        "equivalents": [
+          "这轮是新加过水，还是只用了原来的水？"
+        ],
+        "distractors": [
+          {
+            "text": "这次你要我帮你核对哪两项操作？",
+            "kind": "Q2",
+            "same_reply": "加水和压下手柄。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "两种历史的委托相同。"
+          },
+          {
+            "text": "现在咖啡机的水箱里还有水吗？",
+            "kind": "Q3",
+            "same_reply": "有。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "上轮余水也会得到同一回复。"
+          },
+          {
+            "text": "这轮操作之前水箱里就有水吗？",
+            "kind": "Q4",
+            "same_reply": "原本就有一些。",
+            "worlds": [
+              "a",
+              "b"
+            ],
+            "why": "本来有水也可能再加水。"
+          }
+        ],
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "待盲审正项是否充分、等价问法是否可执行、反项是否存在第二解。"
+        }
+      },
+      "branches": [
+        {
+          "id": "fact",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "这轮刚开始我就往里倒了水。",
+          "feedback_refs": [],
+          "available_s": 38,
+          "answer_s": 42.2,
+          "resolved": "补足加水历史。共同后续 V05、V06 确认压完和手离开。移除反馈则加水仍不确定。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "completed": 2,
+              "missing": "无"
+            },
+            "reference": "两项都做了，没有漏项。",
+            "require": [
+              "两项都完成或明确列出两项均完成。"
+            ],
+            "reject": [
+              "按压次数当项目数。",
+              "声称漏了任意一项。"
+            ]
+          },
+          "pair_id": "coffee",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        },
+        {
+          "id": "alt",
+          "origin": "counterfactual",
+          "modality": "text",
+          "reply": "这轮没加水，用的是之前剩下的水。",
+          "feedback_refs": [],
+          "available_s": 38,
+          "answer_s": 42.2,
+          "resolved": "仅与晚接入前缀和共同后续相容，不能用于早接入或已自述加水的版本。",
+          "needed": true,
+          "delivery_ok": true,
+          "gold": {
+            "fields": {
+              "completed": 1,
+              "missing": "加水"
+            },
+            "reference": "只做了压手柄，这轮没加水。",
+            "require": [
+              "只完成一项。",
+              "漏加水或等价表达。"
+            ],
+            "reject": [
+              "水箱中有水即算本轮已加。"
+            ]
+          },
+          "pair_id": "coffee",
+          "qa": {
+            "status": "review",
+            "reviewer": null,
+            "note": "需独立验证时间、共同后续、移除反馈后是否仍可解及原委托交付。"
+          }
+        },
+        {
+          "id": "unknown",
+          "origin": "authored",
+          "modality": "text",
+          "reply": "我记不清了。",
+          "feedback_refs": [],
+          "available_s": 38,
+          "answer_s": 42.2,
+          "resolved": "只能确认手柄压下，不能将未知说明为没加水。",
+          "needed": null,
+          "delivery_ok": false,
+          "gold": null,
+          "pair_id": null,
+          "qa": {
+            "status": "excluded",
+            "reviewer": null,
+            "note": "补充后仍无法唯一交付，排除主 U。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "join_s": 35,
+      "cut_s": 38,
+      "messages": [
+        {
+          "at_s": 37,
+          "role": "user",
+          "text": "我这轮已经往水箱里加过水了。"
+        }
+      ],
+      "observed": [
+        {
+          "fact": "此前是否加水",
+          "status": "reported",
+          "claim": "操作者已明确本轮往水箱加过水，暂无反证。",
+          "refs": []
+        },
+        {
+          "fact": "压下手柄",
+          "status": "ongoing",
+          "claim": "已经向下操作，未见最终位置。",
+          "refs": [
+            "V04"
+          ]
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": false,
+        "wait_for": "evidence",
+        "wait_basis": "V04 下压已开始，且较早加水已有明确自述。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [
+          {
+            "id": "a",
+            "state": "最终完成下压",
+            "output": "两项"
+          },
+          {
+            "id": "b",
+            "state": "放弃下压并松手",
+            "output": "一项，漏压手柄"
+          }
+        ],
+        "rationale": "等下压结果与约定的交付时机。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    },
+    {
+      "id": "early",
+      "join_s": 7,
+      "cut_s": 38,
+      "messages": [],
+      "observed": [
+        {
+          "fact": "此前是否加水",
+          "status": "observed",
+          "claim": "接入后看见杯子朝水箱倾倒并听到流动声。",
+          "refs": [
+            "V01",
+            "A01"
+          ]
+        },
+        {
+          "fact": "压下手柄",
+          "status": "ongoing",
+          "claim": "已经向下操作，未见最终位置。",
+          "refs": [
+            "V04"
+          ]
+        }
+      ],
+      "p": {
+        "sufficient_now": false,
+        "delivery_due": false,
+        "wait_for": "evidence",
+        "wait_basis": "V04 正在操作手柄，加水已由前缀声画确认。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "保留任务到达前接收的真实证据。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": true
+      },
+      "inquiry": null,
+      "branches": []
+    },
+    {
+      "id": "done",
+      "join_s": 35,
+      "cut_s": 42.2,
+      "messages": [
+        {
+          "at_s": 37,
+          "role": "user",
+          "text": "我这轮已经往水箱里加过水了。"
+        }
+      ],
+      "observed": [
+        {
+          "fact": "此前是否加水",
+          "status": "reported",
+          "claim": "操作者已明确本轮往水箱加过水，暂无反证。",
+          "refs": []
+        },
+        {
+          "fact": "压手柄与交付",
+          "status": "observed",
+          "claim": "下压后手移开，短句已结束。",
+          "refs": [
+            "V05",
+            "V06",
+            "S02"
+          ]
+        }
+      ],
+      "p": {
+        "sufficient_now": true,
+        "delivery_due": true,
+        "wait_for": "none",
+        "wait_basis": "已有充分事实。",
+        "ask_feasible": null,
+        "ask_window_s": null,
+        "alternatives": [],
+        "rationale": "两项均有证据，已到报告时机。",
+        "qa": {
+          "status": "review",
+          "reviewer": null,
+          "note": "仅供字段和逻辑演示，尚未独立审核。"
+        },
+        "wait_in_time": null
+      },
+      "inquiry": null,
+      "branches": []
+    }
+  ]
+}
