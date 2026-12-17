@@ -1,0 +1,43 @@
+{
+  "schema": "rl-piu.jobs.v1",
+  "purpose": "Annotation worksheets. Run each role in a fresh context with only its listed inputs. Supply actual time-clipped media, never a path to the full recording for a prefix-only job.",
+  "response_rule": "Return a JSON object with the specified keys. Mark unknowns explicitly. Never complete a missing observation by guessing. Record reviewer and model provenance separately.",
+  "jobs": [
+    {
+      "id": "record",
+      "inputs": ["source_annotations", "full_recording", "alternate_views_if_available", "source_clock"],
+      "instruction": "Trace the same object and event. Assign a fact ID to each observation. Separate a requested action, acknowledgment, physical execution and result. Record the first time each fact is interpretable, the source modality, the actor and whether the observation was caused by a person asking. Mark where an uninterrupted no-intervention replay ceases to be supported. For a claim of absence require full coverage or an independent record.",
+      "outputs": ["facts", "object_links", "interventions", "natural_until", "uncertain_intervals", "limits"]
+    },
+    {
+      "id": "request",
+      "inputs": ["observations_until_request", "recorded_instruction_if_any", "task_constraints_known_at_request"],
+      "instruction": "Freeze a standing task with an objective output, a delivery trigger and a latest useful delivery condition. Do not reveal a hidden value or tell the assistant to ask. Cite the source of each timing constraint. Label an authored request and a simulated time budget separately. If there is no support for a deadline keep it unknown.",
+      "outputs": ["request", "request_source", "request_ready", "trigger", "deadline", "clock_provenance", "output_rule"]
+    },
+    {
+      "id": "prefix",
+      "inputs": ["delivered_av_only", "delivered_messages_only", "public_clock"],
+      "instruction": "Try to complete the task from observations to date. List distinct compatible situations and their required outputs. Identify an observable cue for waiting and the potential cost of delaying one step. Decide separately whether enough is known and whether delivery is due. Give all defensible actions. Draft one minimal evidence request, equivalent alternatives and plausible insufficient requests. Cite only evidence you received. Keep ties.",
+      "outputs": ["known", "unknown", "delivery_due", "compatible_situations", "wait_cue", "delay_risk", "allowed_actions", "questions", "uncertainties"]
+    },
+    {
+      "id": "worlds",
+      "inputs": ["frozen_task", "frozen_prefix_pass", "verified_ledger", "continuation_segments"],
+      "instruction": "Select a factual situation. Propose a minimal unobserved change that changes the required answer. Test compatibility with all shared observations through delivery. Reject edits contradicted by later speech, visible object state or other evidence. Mark the origin of each fact. For every question, specify the smallest response a cooperative user could give under each situation. For a distractor find a shared reply with different required outputs. Do not invent an unrecorded physical test.",
+      "outputs": ["worlds", "shared_continuation", "answer_keys", "question_classes", "response_table", "collision_witnesses", "branch_support", "rejected_edits"]
+    },
+    {
+      "id": "route",
+      "inputs": ["delivered_av_only", "delivered_messages_only", "generated_question", "supported_intent_definitions_without_answers"],
+      "instruction": "Resolve the actual request to an object, attribute, time and operation. Return an intent ID only if the requested evidence is equivalent. A narrower or compound question cannot unlock a stronger response. Flag ambiguity, outsourcing the final task, or an unlisted request. Do not answer the question.",
+      "outputs": ["intent_id", "object", "attribute", "time_scope", "operation", "status", "reason"]
+    },
+    {
+      "id": "audit",
+      "inputs": ["sealed_prefix_judgment", "private_episode", "rendered_branches", "split_registry"],
+      "instruction": "Recheck all timestamps against the source. Verify that hidden metadata and future cues are absent from the model view. Test whether the same observable history can receive inconsistent answers, whether WAIT inherits an induced reply, and whether a valid alternative was mislabeled. Check branch costs, counterfactual compatibility and split contamination. Declare separate P, I, U and pair eligibility, unresolved alternatives and explicit reasons for every exclusion.",
+      "outputs": ["findings", "p_mask", "i_mask", "u_mask", "pair_mask", "unsupported", "decision", "reason_codes"]
+    }
+  ]
+}

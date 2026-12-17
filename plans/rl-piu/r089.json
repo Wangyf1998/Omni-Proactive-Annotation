@@ -1,0 +1,75 @@
+{
+  "schema": "rl-piu.coffee.v1",
+  "purpose": "demo",
+  "language": "en",
+  "source": {
+    "audit_id": "S1",
+    "split_group": ["HoloAssist trainval v1.1", "R089-27July-Coffee"],
+    "mode": "continuous",
+    "hidden_facts": {"opened": "H1", "poured": "H2", "same_cup": "H3"},
+    "milk_fact": "V2",
+    "audio_check": "V3",
+    "natural_replay_assumption": "The short spoken check does not change the recorded milk-pouring action. No spontaneous packet recap occurs before the simulated deadline."
+  },
+  "task": {
+    "request": "This coffee needs milk and a packet of sweetener. Once you see milk go in, tell me what is missing within 15 seconds of this request.",
+    "provenance": "authored_demo_with_explicit_time_budget",
+    "join_ms": 128200,
+    "request_ms": 128200,
+    "deadline_ms": 143200,
+    "tick_ms": 1000,
+    "probes_ms": [139200, 141200, 142200],
+    "max_asks": 1
+  },
+  "simulation": {
+    "feedback_delay_ms": 2000,
+    "delivery_ms": 0,
+    "price_per_ask": 0.1,
+    "price_per_effort": 0.0,
+    "feedback_channel": "text",
+    "tie_break": "nothing_missing",
+    "status": "assumed_not_measured"
+  },
+  "worlds": [
+    {
+      "id": "A",
+      "origin": "authored_from_evidence",
+      "evidence": ["H1", "H2", "H3"],
+      "weight": 0.5,
+      "opened": true,
+      "poured": true,
+      "answer_after_milk": "nothing_missing"
+    },
+    {
+      "id": "B",
+      "origin": "synthetic_counterfactual",
+      "evidence": ["H1"],
+      "override": {"H2": "The packet was opened but its contents did not enter this cup."},
+      "weight": 0.5,
+      "opened": true,
+      "poured": false,
+      "answer_after_milk": "missing_sweetener"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pour",
+      "text": "Did you pour the sweetener into this cup before getting the milk?",
+      "fact": "poured",
+      "effort": 1
+    },
+    {
+      "id": "open",
+      "text": "Did you open the sweetener packet before getting the milk?",
+      "fact": "opened",
+      "effort": 1
+    }
+  ],
+  "feedback_by_value": {"true": "Yes.", "false": "No."},
+  "review": {
+    "status": "demo_only",
+    "timing_source": "simulation",
+    "collision": {"question": "open", "worlds": ["A", "B"], "common_feedback": "Yes."},
+    "training_eligible": false
+  }
+}

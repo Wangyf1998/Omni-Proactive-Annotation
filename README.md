@@ -1,5 +1,7 @@
 # Omni-Proactive · Benchmark annotation and streaming SFT
 
+**RL data collection.** The [PIU collection plan](plans/rl-piu/README.md) includes [English annotation worksheets](plans/rl-piu/jobs.en.json) and a reproducible HoloAssist reference rollout. The example uses simulated feedback and does not train a policy.
+
 Both pipelines use the same four situations (missing history, limited view, physical checks and conflicting information). Benchmark items test perception, inquiry and utilization. A recorded remark, a visible change or a device sound can establish a fact in any of these situations. No separate audio category or minimum audio quota is required.
 
 | Goal | Where to start | English | 中文 |
