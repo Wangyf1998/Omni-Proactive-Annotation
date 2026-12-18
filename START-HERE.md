@@ -6,6 +6,7 @@
 
 | 工作 | 英文正式版 | 中文调试版 |
 |---|---|---|
+| [S4 Benchmark 反向筛选与语音构造](S4.md) · [配置模板](s4.example.ini) | [英文提示词](omni/s4/prompts/en.json) | [中文提示词](omni/s4/prompts/zh.json) |
 | [Benchmark v2 作业单](benchmark/v2/README.md) | [筛选与委托构造](benchmark/v2/prompts.en.json) | [筛选与委托构造](benchmark/v2/prompts.json) |
 | [自动试标](README.md#benchmark-pilot) | [候选](omni/trial_prompts/en/miner.txt) · [任务](omni/trial_prompts/en/task.txt) | [候选](omni/trial_prompts/zh/miner.txt) · [任务](omni/trial_prompts/zh/task.txt) |
 | [流式 SFT](SFT.md) | [候选](omni/sft/prompts/en/miner.txt) · [任务](omni/sft/prompts/en/interaction.txt) | [候选](omni/sft/prompts/zh/miner.txt) · [任务](omni/sft/prompts/zh/interaction.txt) |

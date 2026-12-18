@@ -7,6 +7,7 @@ __pycache__/
 .env*
 config.local.json
 sft.local.ini
+s4.local.ini
 eval.local.ini
 .runs/
 runs/

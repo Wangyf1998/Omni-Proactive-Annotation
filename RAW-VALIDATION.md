@@ -2,7 +2,9 @@
 
 ## Included reports
 
-The full offline suite passed 193 tests, including 27 SFT tests, 96 Benchmark trial tests and 21 benchmark evaluation tests. The [test record](reports/offline-tests.json) lists individual cases, dependency versions and the command used. Thirteen additional checks cover episode.v2 annotation rules. The [benchmark preflight](reports/eval-pilot-check.json) covers 19 questions. The tests use intercepted model responses. Live model quality was outside the scope of this run.
+The full offline suite passed 223 tests, including 30 S4 collection tests, 27 SFT tests, 96 Benchmark trial tests and 21 benchmark evaluation tests. The [test record](reports/offline-tests.json) lists individual cases, dependency versions and the command used. Thirteen additional checks cover episode.v2 annotation rules. The [benchmark preflight](reports/eval-pilot-check.json) covers 19 questions. The tests use intercepted model responses. Live model quality was outside the scope of this run.
+
+The [S4 collection report](reports/s4-offline.json) records three physically cropped proposals from four HoloAssist excerpts, one readback and two control actuations. The candidate count measures rule retrieval only. A separate test exercises both channels with synthetic test media and intercepted ASR, TTS and Chat Completions responses. It checks the blind observer's inputs, the two P decisions and the I/U drafts. No external model requests were sent.
 
 The English and Chinese Benchmark pilots were exercised from mining through paired responses with synthetic provider replies. Both followed the same 13-request test trajectory. The tests also read both generations of audit logs, verify that the gap constructor receives no raw candidate index and check that the two v2 job sheets match the task schema. The SFT tests cover spoken readbacks, device responses, dense event tables and rejection of isolated noise, questions and intervening repairs.
 

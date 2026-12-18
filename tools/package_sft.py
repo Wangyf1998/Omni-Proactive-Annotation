@@ -19,6 +19,9 @@ FILES = (
     "reports/eval-pilot-check.json",
     "START-HERE.md",
     "SFT.md",
+    "S4.md",
+    "s4.example.ini",
+    "reports/s4-offline.json",
     "RAW-VALIDATION.md",
     "requirements.txt",
     "requirements-sft.txt",
@@ -27,6 +30,11 @@ FILES = (
     "models.ini",
     "models.g35.ini",
     "plans/omni-1216b.json",
+    "plans/rl-piu/README.md",
+    "plans/rl-piu/jobs.en.json",
+    "plans/rl-piu/r089.json",
+    "plans/rl-piu/replay.py",
+    "plans/rl-piu/test_replay.py",
     "omni/sft/holo_en.json",
     "omni/sft/ui.json",
     "omni/sft/timeline.html",
@@ -72,6 +80,7 @@ def project_files():
     for directory in (
         "omni",
         "omni/eval",
+        "omni/s4",
         "omni/sft",
         "omni/sft/raw",
         "tests",
@@ -79,6 +88,8 @@ def project_files():
         "tools/holo_demo",
     ):
         for path in sorted((ROOT / directory).glob("*.py")):
+            if directory == "tests" and path.name.startswith("test_rl"):
+                continue  # Unreleased RL prototypes are outside this Benchmark/SFT handoff.
             yield path.relative_to(ROOT)
     spec = Path("benchmark/v2")
     for name in (
@@ -116,6 +127,7 @@ def project_files():
             raise ValueError("pilot checksum mismatch")
         yield clip
     for lang in ("en", "zh"):
+        yield Path("omni/s4/prompts") / f"{lang}.json"
         for name in ("miner.txt", "task.txt", "dialog.json"):
             yield Path("omni/trial_prompts") / lang / name
         for role in ("miner", "evidence", "interaction"):

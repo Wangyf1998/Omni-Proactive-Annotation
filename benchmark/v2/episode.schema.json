@@ -649,6 +649,7 @@
           "enum": [
             "recorded_requested",
             "recorded_spontaneous",
+            "recorded_recheck",
             "authored",
             "counterfactual"
           ]

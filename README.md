@@ -6,9 +6,19 @@ Both pipelines use the same four situations (missing history, limited view, phys
 
 | Goal | Where to start | English | 中文 |
 |---|---|---|---|
+| Collect S4 Benchmark conflicts from recorded checks | [Run and audit S4](S4.md) · [API configuration](s4.example.ini) | [Prompts](omni/s4/prompts/en.json) | [提示词](omni/s4/prompts/zh.json) |
 | Select Benchmark events and freeze the user request for independent annotation | [Episode v2 guide](benchmark/v2/README.md) | [Job sheets](benchmark/v2/prompts.en.json) | [标注作业单](benchmark/v2/prompts.json) |
 | Run the isolated Benchmark pilot on an existing pool | [Pilot instructions](#benchmark-pilot) | [Miner](omni/trial_prompts/en/miner.txt) · [Task](omni/trial_prompts/en/task.txt) · [Dialogue](omni/trial_prompts/en/dialog.json) | [候选](omni/trial_prompts/zh/miner.txt) · [任务](omni/trial_prompts/zh/task.txt) · [交互](omni/trial_prompts/zh/dialog.json) |
 | Mine local recordings and export SFT windows | [Raw workflow](#start-here) | [Miner](omni/sft/prompts/en/miner.txt) · [Evidence](omni/sft/prompts/en/evidence.txt) · [Task](omni/sft/prompts/en/interaction.txt) | [候选](omni/sft/prompts/zh/miner.txt) · [证据](omni/sft/prompts/zh/evidence.txt) · [任务](omni/sft/prompts/zh/interaction.txt) |
+
+**S4 Benchmark collection** starts from a real recount, inspection or other independent check. Run the following commands on the collection server with the dependencies in `requirements-sft.txt` and FFmpeg. The first command makes no model requests. Fill the four routes in your local copy of [s4.example.ini](s4.example.ini) before running the second command.
+
+~~~sh
+python -m omni.s4 --dataset-root /data/ego --index-only --out runs/s4-index
+python -m omni.s4 --candidates runs/s4-index/candidates.jsonl --config s4.local.ini --channel both --limit 1 --max-calls 10 --out runs/s4-pilot
+~~~
+
+One fallible source observation and one authored statement must disagree about the same fact. The second statement can be spoken by a preset TTS voice or delivered as a premise in the question. The collector checks the rendered speech with ASR, then asks a fresh observer to locate both claims before it releases the recorded verification. All P/I/U outputs require independent review. [Protocol and commands](S4.md) · [Offline verification](reports/s4-offline.json). The previous natural-conflict trial and raw SFT entry points retain their own rules.
 
 **Example.** The user asks for a record of how the two controls performed. The recording shows the down button being pressed and the motor responding. If the up button is still untested and no check is underway, the assistant can ask the operator to try just that button. The view identifies the button. Its associated sound can establish how long the motor ran. If the response could have come from another machine, leave the result unresolved. Keep the original audio throughout.
 
@@ -335,7 +345,7 @@ python3 -m omni check runs/pilot01
 - **S1 操作历史缺失**。接入前有真实动作，接入后不能反推。只有这一类允许将已核实历史重构成用户文字回复，并标记 `authored`。此时使用题只复用决策前缀，另给文字回复。
 - **S2 观测范围受限**。要求当前第一视角无法辨认、后续展示或读回可以核实同一状态。若用户已在转动镜头且来得及，保留等待判断并淘汰该 ASK 候选。
 - **S3 物理状态不可直接感知**。要有主动检查和可解释的结果。先修正后检查的片段不能用来证明修正前的状态。
-- **S4 信息不一致**。截点前至少有两条同对象、同一属性与时段的不同证据，随后有独立裁决。排除仅有怀疑、预期落差或虚构的冲突。
+- **S4 信息不一致**。此旧试标入口保留原生冲突。新版 [S4 Benchmark 采集](S4.md) 支持在一条真实线索上加入一条受控陈述，独立裁决始终来自原片。
 
 [七阶段提示词](omni/stages.py) 与 [编排代码](omni/pilot.py) 分开维护。完整核验窗只交给 `verify`。P 感知三选一、I 问询四选一共用从接入到截点的独立裁片。P 可判 ASK、WAIT 或 ANSWER，不确定可转 REVIEW。这个 Demo 只录用通过主动问询判定的事件，其余判断留在审计或淘汰记录中，不能据此评价过度追问率。U 使用题提供标准问句与补充，不依赖被测者是否在 I 中选对。实录仅播放到反馈完整时刻外加最多一帧。实录区分应请求补充 `recorded_requested` 和自发补充 `recorded_spontaneous`。用户委托由模型编写，状态统一保留 `review`。
 

@@ -111,7 +111,8 @@ def check_row(item, key):
             or not answer.get("require")
             or not isinstance(answer.get("reject"), list)
             or key.get("origin")
-            not in {"recorded_requested", "recorded_spontaneous", "authored", "counterfactual"}
+            not in {"recorded_requested", "recorded_spontaneous", "recorded_recheck",
+                    "authored", "counterfactual"}
         ):
             raise ValueError("U requires a fixed reply source and rubric")
     else:
