@@ -11,7 +11,7 @@ Both pipelines use the same four situations (missing history, limited view, phys
 | Run the isolated Benchmark pilot on an existing pool | [Pilot instructions](#benchmark-pilot) | [Miner](omni/trial_prompts/en/miner.txt) · [Task](omni/trial_prompts/en/task.txt) · [Dialogue](omni/trial_prompts/en/dialog.json) | [候选](omni/trial_prompts/zh/miner.txt) · [任务](omni/trial_prompts/zh/task.txt) · [交互](omni/trial_prompts/zh/dialog.json) |
 | Mine local recordings and export SFT windows | [Raw workflow](#start-here) | [Miner](omni/sft/prompts/en/miner.txt) · [Evidence](omni/sft/prompts/en/evidence.txt) · [Task](omni/sft/prompts/en/interaction.txt) | [候选](omni/sft/prompts/zh/miner.txt) · [证据](omni/sft/prompts/zh/evidence.txt) · [任务](omni/sft/prompts/zh/interaction.txt) |
 
-**S4 Benchmark collection** starts from a real recount, inspection or other independent check. Run the following commands on the collection server with the dependencies in `requirements-sft.txt` and FFmpeg. The first command makes no model requests. Fill the four routes in your local copy of [s4.example.ini](s4.example.ini) before running the second command.
+**S4 Benchmark collection** starts from a real recount, inspection or other independent check. On the collection server, install FFmpeg and the packages in `requirements-sft.txt`. Indexing is offline. Before the second command, [start the speech services and check a round trip](#s4-speech-services), then set the two remaining model IDs in `s4.local.ini`.
 
 ~~~sh
 python -m omni.s4 --dataset-root /data/ego --index-only --out runs/s4-index
@@ -27,6 +27,86 @@ For **benchmark evaluation**, start with the [evaluation guide](EVALUATION.md) a
 [从这里开始 · 使用说明、配置与测试报告](START-HERE.md) · [Offline checks](RAW-VALIDATION.md) · [English replay](reports/replay/timeline.html) · [中文回放](reports/zh/replay/timeline.html)
 
 Use `python -m omni.sft raw` to mine local **HoloAssist, HD-EPIC and CaptainCook4D** recordings. It runs proposal retrieval, batched semantic selection, FFmpeg cuts, audiovisual grounding, interaction construction, evidence isolation, response timing and SFT export. English is the default. [中文运行说明](SFT.md) includes the same entry point.
+
+## S4 speech services
+
+Use [Whisper large-v3](https://huggingface.co/openai/whisper-large-v3) to transcribe the two original clips separately and check the synthesized report after rendering. Use [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) to speak only the conflicting report. The neutral user request stays in text. The `query` channel skips both services.
+
+| [s4.example.ini](s4.example.ini) | Served model ID | Local endpoint | Request and response |
+|---|---|---|---|
+| `[asr]` | `openai/whisper-large-v3` | `POST http://127.0.0.1:8002/v1/audio/transcriptions` | Multipart `file`, `model`, `language=en`, `response_format=json`. Read the JSON `text` field. |
+| `[tts]` | `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice` | `POST http://127.0.0.1:8003/v1/audio/speech` | JSON `input`, `model`, `voice=aiden`, `response_format=wav`. Save the non-streaming PCM WAV. |
+
+### Install on the GPU server
+
+The following Bash example uses Linux, Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/) and an NVIDIA driver compatible with CUDA 13.0. Run from the repository root. Keep the two servers in separate environments from the collector. The examples follow the [vLLM audio API](https://docs.vllm.ai/en/stable/serving/online_serving/speech_to_text/), the [vLLM-Omni wheel installation guide](https://docs.vllm.ai/projects/vllm-omni/en/stable/getting_started/installation/gpu/) and the [0.32.0 TTS recipe](https://docs.vllm.ai/projects/vllm-omni/en/v0.32.0/serving/speech_api/). For another CUDA version, choose a compatible wheel pair before installing.
+
+```bash
+uv venv --python 3.12 .venv-asr
+uv pip install --python .venv-asr/bin/python 'vllm[audio]==0.32.0' --torch-backend=cu130
+uv venv --python 3.12 .venv-tts
+uv pip install --python .venv-tts/bin/python 'vllm==0.32.0' --torch-backend=cu130
+uv pip install --python .venv-tts/bin/python 'vllm-omni==0.32.0'
+```
+
+### Start both servers
+
+In terminal 1, start Whisper. Adjust the example GPU indices to your allocation. These commands bind to loopback on the collection host.
+
+```bash
+source .venv-asr/bin/activate
+CUDA_VISIBLE_DEVICES=0 vllm serve openai/whisper-large-v3 \
+  --host 127.0.0.1 --port 8002
+```
+
+In terminal 2, locate the TTS deployment file in the installed package. The launch flag `--trust-remote-code` permits model code to run, so use a trusted checkpoint.
+
+```bash
+source .venv-tts/bin/activate
+TTS_CONFIG=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("vllm_omni").origin).parent / "deploy" / "qwen3_tts.yaml")')
+test -f "$TTS_CONFIG" || { echo "Missing $TTS_CONFIG" >&2; exit 1; }
+CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice \
+  --omni --host 127.0.0.1 --port 8003 --deploy-config "$TTS_CONFIG" \
+  --trust-remote-code --enforce-eager
+```
+
+### Call TTS and ASR with the collector
+
+In terminal 3 use the collector environment with FFmpeg and `requirements-sft.txt` installed. If you already have `s4.local.ini`, merge the two speech sections from [s4.example.ini](s4.example.ini) before the test. The command below preserves existing files.
+
+Once both servers are ready, run this two-request smoke test. It synthesizes a short English report, converts it to 16 kHz mono and checks the recognized number against the original sentence using the [same client](omni/s4/speech.py) as collection. It uses no dataset recordings. These two requests are separate from any later batch budget.
+
+```bash
+test -f s4.local.ini || cp s4.example.ini s4.local.ini
+python - <<'PY'
+from pathlib import Path
+from tempfile import mkdtemp
+from omni.s4.media import wav_for
+from omni.s4.speech import Speech, verify_readback
+
+calls = []
+client = Speech(Path("s4.local.ini"), calls.append)
+client.validate()
+Path("runs").mkdir(exist_ok=True)
+out = Path(mkdtemp(prefix="speech-check-", dir="runs"))
+report = "I counted twelve items in this box."
+client.synthesize(report, out / "report.wav")
+wav_for(out / "report.wav", out / "asr.wav", "ffmpeg")
+heard = client.transcribe(out / "asr.wav")
+print(out, calls, heard)
+verify_readback(report, heard)
+print("Readback passed")
+PY
+```
+
+Listen to `report.wav` if the check fails. Whisper uses `language = en` for both source audio and readback. Clear it for mixed languages. The TTS server detects the text language and uses the English preset `aiden` by default in our configuration. You can select `ryan` in `[tts]`. Use a base URL ending in `/v1` for each service. For a separate host use HTTPS or an SSH tunnel. When authentication is required, put the environment variable name in `api_key_env` and export the credential in the collector shell.
+
+For a full [S4 run](S4.md), fill `[evidence]` and `[interaction]` in the local copy. The `speech` channel uses up to eight requests per candidate, including three Whisper calls and one Qwen3-TTS call. The `both` channel shares the original transcriptions and needs at most ten requests total per candidate.
+
+~~~sh
+python -m omni.s4 --dataset-root /data/ego --channel speech \
+  --config s4.local.ini --limit 1 --max-calls 8 --out runs/s4-speech
+~~~
 
 ## Start here
 
